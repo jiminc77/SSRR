@@ -1,0 +1,144 @@
+{
+  "schema_version": "baseline-protocol/v1",
+  "timing_rules": {
+    "unit": "seconds",
+    "measurement_window": {
+      "start_event": {
+        "id": "operator_begins_task_setup",
+        "actor": "operator",
+        "occurs_when": "operator submits or begins configuring the scripted task command"
+      },
+      "stop_event": {
+        "id": "mission_preview_ready_for_approval",
+        "actor": "system",
+        "occurs_when": "validated mission preview and safety checklist are ready for operator approval"
+      }
+    }
+  },
+  "interaction_count_rules": {
+    "counting_unit": "operator_action",
+    "counted_events": [
+      {
+        "id": "command_submission",
+        "actor": "operator",
+        "count_increment": 1,
+        "counted_when": "operator submits one natural-language command or starts manual task setup"
+      },
+      {
+        "id": "candidate_selection",
+        "actor": "operator",
+        "count_increment": 1,
+        "counted_when": "operator selects one target, side, ROI, waypoint, or viewpoint candidate"
+      },
+      {
+        "id": "parameter_adjustment",
+        "actor": "operator",
+        "count_increment": 1,
+        "counted_when": "operator changes one mission parameter such as altitude, standoff, heading, or waypoint position"
+      },
+      {
+        "id": "approval_click",
+        "actor": "operator",
+        "count_increment": 1,
+        "counted_when": "operator explicitly approves a previewed mission for upload"
+      }
+    ],
+    "excluded_events": [
+      {
+        "id": "passive_map_or_camera_viewing",
+        "excluded_when": "operator only observes the camera feed, map, preview, or safety checklist without changing setup state"
+      }
+    ]
+  },
+  "baseline_tool_assumptions": {
+    "tool_name": "manual_qgroundcontrol_style_setup",
+    "operator_interface": "QGroundControl-style mission planning with manual waypoint placement",
+    "map_source": "same simulated incident map and PX4 SITL/Gazebo world model used by the copilot",
+    "camera_source": "same simulated live camera view used by the copilot",
+    "allowed_information": [
+      "visible simulated camera feed",
+      "2D incident map layers",
+      "known launch site",
+      "known command post",
+      "known geofence",
+      "known restricted zones"
+    ],
+    "disallowed_assistance": [
+      "natural-language intent parser",
+      "camera-overlay candidate selection",
+      "automatic viewpoint generation",
+      "automatic deterministic safety revision"
+    ],
+    "operator_actions": [
+      "interpret scripted command manually",
+      "identify target building or ROI from available views",
+      "place or adjust mission waypoints",
+      "verify route against geofence and restricted zones",
+      "prepare mission preview for approval"
+    ]
+  },
+  "per_task_measurements": [
+    "task_id",
+    "workflow",
+    "setup_time_seconds",
+    "interaction_count"
+  ],
+  "per_task_recording_format": {
+    "record_type": "baseline_task_measurement",
+    "required_fields": {
+      "task_id": {
+        "type": "string",
+        "description": "Scripted task identifier matching the five normal evaluation tasks"
+      },
+      "workflow": {
+        "type": "string",
+        "allowed_values": [
+          "manual_qgroundcontrol_style_setup",
+          "operator_copilot"
+        ],
+        "description": "Workflow used for the recorded task measurement"
+      },
+      "setup_time_seconds": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Elapsed setup time measured using timing_rules measurement_window"
+      },
+      "interaction_count": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Operator action count measured using interaction_count_rules"
+      }
+    },
+    "optional_fields": {
+      "notes": {
+        "type": "string",
+        "description": "Non-claim-bearing measurement context or anomaly note"
+      }
+    }
+  },
+  "aggregate_reduction": {
+    "metric": "interaction_count",
+    "calculation": "(manual_total - copilot_total) / manual_total",
+    "minimum_required_fraction": 0.30,
+    "total_across_five_tasks": {
+      "scripted_task_count": 5,
+      "group_by": "workflow",
+      "manual_total": {
+        "workflow": "manual_qgroundcontrol_style_setup",
+        "sum_field": "interaction_count"
+      },
+      "copilot_total": {
+        "workflow": "operator_copilot",
+        "sum_field": "interaction_count"
+      },
+      "reduction_fraction": {
+        "formula": "(manual_total - copilot_total) / manual_total",
+        "requires_manual_total_greater_than": 0
+      },
+      "pass_condition": {
+        "operator": ">=",
+        "threshold_fraction": 0.30
+      }
+    }
+  }
+}

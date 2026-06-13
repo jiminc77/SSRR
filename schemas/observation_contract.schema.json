@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sar-drone-copilot.local/schemas/observation_contract.schema.json",
+  "title": "Observation Contract",
+  "description": "Versioned contract produced from operator natural-language commands before ambiguity resolution, safety checking, mission preview, or upload.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "contract_id",
+    "task_instance_id",
+    "command_text",
+    "task_type",
+    "created_at",
+    "target",
+    "side",
+    "roi",
+    "selected_reference_frame",
+    "viewpoint_policy",
+    "constraints",
+    "ambiguity_candidates"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Observation Contract schema version."
+    },
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_instance_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "command_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "inspect_side",
+        "show_surroundings",
+        "return_to_launch",
+        "zoom_roi",
+        "hold_position"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target": {
+      "description": "Selected or unresolved simulator world-model target entity.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/world_entity_ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "side": {
+      "description": "Target side from the current 3D/camera-view reference frame when applicable.",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "front",
+            "back",
+            "left",
+            "right",
+            "above",
+            "behind"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "roi": {
+      "description": "Selected or unresolved camera-view ROI for secondary zoom tasks.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/roi_ref"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "selected_reference_frame": {
+      "description": "Reference frame used for target, side, or ROI selection.",
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "current_camera_view",
+            "incident_map",
+            "launch_frame"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "viewpoint_policy": {
+      "description": "Planner-facing desired observation viewpoint parameters, nullable when no viewpoint is needed.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/viewpoint_policy"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "constraints": {
+      "$ref": "#/$defs/contract_constraints"
+    },
+    "ambiguity_candidates": {
+      "description": "Simulator world-model candidates projected into camera overlays for operator confirmation.",
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ambiguity_candidate"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "inspect_side"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "side",
+          "selected_reference_frame",
+          "viewpoint_policy",
+          "ambiguity_candidates"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/world_entity_ref"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "front",
+              "back",
+              "left",
+              "right",
+              "behind"
+            ]
+          },
+          "selected_reference_frame": {
+            "const": "current_camera_view"
+          },
+          "viewpoint_policy": {
+            "$ref": "#/$defs/viewpoint_policy"
+          },
+          "ambiguity_candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/ambiguity_candidate"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "show_surroundings"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "side",
+          "roi",
+          "selected_reference_frame",
+          "viewpoint_policy",
+          "ambiguity_candidates"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/world_entity_ref"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "const": "above"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "roi": {
+            "type": "null"
+          },
+          "selected_reference_frame": {
+            "const": "current_camera_view"
+          },
+          "viewpoint_policy": {
+            "$ref": "#/$defs/viewpoint_policy"
+          },
+          "ambiguity_candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/ambiguity_candidate"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "return_to_launch"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "side",
+          "roi",
+          "selected_reference_frame",
+          "viewpoint_policy",
+          "ambiguity_candidates"
+        ],
+        "properties": {
+          "target": {
+            "type": "null"
+          },
+          "side": {
+            "type": "null"
+          },
+          "roi": {
+            "type": "null"
+          },
+          "selected_reference_frame": {
+            "anyOf": [
+              {
+                "const": "launch_frame"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "viewpoint_policy": {
+            "type": "null"
+          },
+          "ambiguity_candidates": {
+            "anyOf": [
+              {
+                "type": "array",
+                "maxItems": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "zoom_roi"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "side",
+          "roi",
+          "selected_reference_frame",
+          "viewpoint_policy",
+          "ambiguity_candidates"
+        ],
+        "properties": {
+          "target": {
+            "type": "null"
+          },
+          "side": {
+            "type": "null"
+          },
+          "roi": {
+            "$ref": "#/$defs/roi_ref"
+          },
+          "selected_reference_frame": {
+            "const": "current_camera_view"
+          },
+          "viewpoint_policy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "altitude_m",
+              "standoff_m"
+            ],
+            "properties": {
+              "mode": {
+                "const": "roi_zoom"
+              },
+              "altitude_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "standoff_m": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "ambiguity_candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "candidate_id",
+                "candidate_type",
+                "source"
+              ],
+              "properties": {
+                "candidate_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "candidate_type": {
+                  "const": "roi"
+                },
+                "source": {
+                  "type": "string",
+                  "const": "simulator_world_model_camera_projection"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_type": {
+            "const": "hold_position"
+          }
+        },
+        "required": [
+          "task_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "side",
+          "roi",
+          "selected_reference_frame",
+          "viewpoint_policy",
+          "ambiguity_candidates"
+        ],
+        "properties": {
+          "target": {
+            "type": "null"
+          },
+          "side": {
+            "type": "null"
+          },
+          "roi": {
+            "type": "null"
+          },
+          "selected_reference_frame": {
+            "const": "incident_map"
+          },
+          "viewpoint_policy": {
+            "type": "null"
+          },
+          "ambiguity_candidates": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "world_entity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "entity_type",
+        "label"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "building",
+            "launch_site",
+            "command_post",
+            "restricted_zone",
+            "triage_zone"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "roi_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "roi_id",
+        "label",
+        "source_overlay_id"
+      ],
+      "properties": {
+        "roi_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_overlay_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "viewpoint_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "altitude_m",
+        "standoff_m"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "side_view",
+            "orbit",
+            "top_down",
+            "roi_zoom"
+          ]
+        },
+        "altitude_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "standoff_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "contract_constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safety_profile_id",
+        "requires_operator_approval"
+      ],
+      "properties": {
+        "safety_profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requires_operator_approval": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "ambiguity_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "candidate_type",
+        "source"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_type": {
+          "type": "string",
+          "enum": [
+            "building",
+            "roi"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "const": "simulator_world_model_camera_projection"
+        }
+      }
+    }
+  }
+}

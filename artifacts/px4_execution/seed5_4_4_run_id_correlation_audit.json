@@ -1,0 +1,33 @@
+{
+  "artifacts": {
+    "approval": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/approval.json",
+    "claim_boundary": "artifacts/px4_execution/seed5_4_4_claim_boundary_audit.json",
+    "execution": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/execution_run.json",
+    "mavros_state_events": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/mavros_state_events.jsonl",
+    "parser_source": "artifacts/px4_execution/seed5_4_4_representative_live_flow_trace.json",
+    "position_trace": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/position_trace.jsonl",
+    "preview": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/preview.json",
+    "ui_desktop": "artifacts/px4_execution/seed5_4_4_ui_desktop.png",
+    "ui_narrow": "artifacts/px4_execution/seed5_4_4_ui_narrow.png"
+  },
+  "checks": {
+    "approval_exists": true,
+    "exactly_one_canonical_run_id": true,
+    "execution_exists": true,
+    "execution_run_id_matches": true,
+    "oauth_parser_source_evidence_present": true,
+    "position_trace_exists": true,
+    "preview_exists": true,
+    "ui_screenshots_exist": true
+  },
+  "created_at_utc": "2026-06-10T12:30:53.221471+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "execution_success": true,
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_run_id_correlation_audit",
+  "run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "seed6_allowed": false,
+  "seed6_started": false
+}

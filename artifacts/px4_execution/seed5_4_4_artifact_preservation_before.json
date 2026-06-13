@@ -1,0 +1,135 @@
+{
+  "cleanup_archive": "artifacts/px4_execution/archive_unused_pre_seed5_4_2_20260610T074543Z",
+  "cleanup_archive_exists": true,
+  "created_at_utc": "2026-06-10T12:26:31.802948+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "missing_required_paths": [],
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_artifact_preservation_before",
+  "rows": [
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_acceptance_qa.json",
+      "sha256_before": "ee964e8a9e1efb89e3acc40d475ae4d2207ce67f297c0d4e09ebf016fc444aa5",
+      "size_before": 1199
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_command_matrix_qa.json",
+      "sha256_before": "02bc7ec74864ef83555b684ba635d841aa0a5d85eed7afdfe4c4ba9e9f54bcfd",
+      "size_before": 5710
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_check_behind_run.json",
+      "sha256_before": "c46a310660710b9da02fa25422d9e0b8c60904b68263dd24974063e60ff6fd2d",
+      "size_before": 51207
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_scan_around_run.json",
+      "sha256_before": "1e02b55d40f05bc8f2261a37abca4961500e0f96a8038778dc0559a6d08b5fe7",
+      "size_before": 82371
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_zoom_roi_run.json",
+      "sha256_before": "e649fecf2b29d8c5b6d6ac1d84e6422763f65f17f9e080920a460c6c41001334",
+      "size_before": 23543
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_return_home_run.json",
+      "sha256_before": "055ea264ee3ffdaa9deb276fec3689ef14f202e3c274490aee35ad1b88dd2fea",
+      "size_before": 32593
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_hover_here_run.json",
+      "sha256_before": "35de686fb752124fe34e227f07b48be8ff52e60bc99b496ea26ca1c7da0dbdf7",
+      "size_before": 36035
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_hold_position_run.json",
+      "sha256_before": "3dfaf133a69b0c1fa366306128f14ee7df71ff4c745f32fabbb93d3137d8c65d",
+      "size_before": 36300
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_stop_and_hover_run.json",
+      "sha256_before": "7b2ce2bfb22b48ab4288c318f00eaca1048e8fd4f1b5b0dfcabaa4d8a3b75e9b",
+      "size_before": 36617
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_no_set_pose_scan.json",
+      "sha256_before": "7121be1f1ebed90bdee249e0eb1357d037bcd3d63306429b9293035a8cd025ec",
+      "size_before": 619
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_ui_desktop.png",
+      "sha256_before": "cd0737db4bdf14867a828b7f8a54c7cc56a4c47058555ca8048d83418739973e",
+      "size_before": 147486
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_2_ui_narrow.png",
+      "sha256_before": "0680f95307cbb00bb8be391163725bbff453e09e15e4b689e2d851e5b0bc725f",
+      "size_before": 65579
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_acceptance_qa.json",
+      "sha256_before": "7e411e4ed372bc29638fd74c1a9b7ac9871ab1b108f0924d93524db7341c3372",
+      "size_before": 1730
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_claim_boundary_final.json",
+      "sha256_before": "362cd329a9ed7469a957d1d7d2e00ec7dafad5dda3b74e183d8aa3f695fd0bbb",
+      "size_before": 3166
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_parser_source_matrix.json",
+      "sha256_before": "ed3e158f83eddd172c97889ef54f73298b5d5cd96ecafffe71fc3f193b14ca1c",
+      "size_before": 8489
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_return_home_claim_audit.json",
+      "sha256_before": "746682603ab20921be3fe9cad1e2cbbae7df45b88c4a35804c21c5ff34bea9db",
+      "size_before": 854
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_stop_hover_claim_audit.json",
+      "sha256_before": "e34926ceb490f10763322dab10ebdb330547e9d6ed845b01bdd78002558fff47",
+      "size_before": 686
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_scan_recon_claim_audit.json",
+      "sha256_before": "679f51161a2cb6bfb6ee31f30004006acc255b903c6ed5da7561a8d886fe5938",
+      "size_before": 7940
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_ui_desktop.png",
+      "sha256_before": "baf687ff601c36fb9f82fd8d651eb0965276b447c83e4af13019218164a5c182",
+      "size_before": 175973
+    },
+    {
+      "exists": true,
+      "path": "artifacts/px4_execution/seed5_4_3_ui_narrow.png",
+      "sha256_before": "b16f23e55fa2237614dff677df789be91f187684079053a9a7564e8c75fc834d",
+      "size_before": 51713
+    }
+  ],
+  "seed6_allowed": false,
+  "seed6_started": false
+}

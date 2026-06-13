@@ -1,0 +1,147 @@
+{
+  "$id": "https://sar-drone-copilot.local/schemas/structured_command.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clarification_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "command_text": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "forbidden_fields_absent": {
+      "const": true,
+      "type": "boolean"
+    },
+    "normalized_intent": {
+      "anyOf": [
+        {
+          "enum": [
+            "inspect_side",
+            "zoom_roi",
+            "scan_around",
+            "return_home",
+            "hover_here",
+            "hold_position",
+            "stop_and_hover"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parser_mode": {
+      "enum": [
+        "codex_oauth_cli_v1",
+        "deterministic_smoke_only"
+      ],
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "selected_context": {
+      "additionalProperties": false,
+      "properties": {
+        "building_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roi_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_view": {
+          "enum": [
+            "map",
+            "camera",
+            "none"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "building_id",
+        "roi_id",
+        "source_view"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "parsed",
+        "clarification_required",
+        "unsupported",
+        "llm_parser_blocked"
+      ],
+      "type": "string"
+    },
+    "target_reference_type": {
+      "anyOf": [
+        {
+          "enum": [
+            "selected_building",
+            "selected_roi",
+            "launch_home",
+            "current_position"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "parser_mode",
+    "status",
+    "command_text",
+    "normalized_intent",
+    "target_reference_type",
+    "selected_context",
+    "confidence",
+    "clarification_reason",
+    "forbidden_fields_absent"
+  ],
+  "title": "Seed 5.2 Structured Command",
+  "type": "object"
+}

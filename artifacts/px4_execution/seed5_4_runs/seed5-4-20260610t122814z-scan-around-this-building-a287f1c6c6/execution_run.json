@@ -1,0 +1,805 @@
+{
+  "action_plan": {
+    "actions": [
+      {
+        "action_id": "a1",
+        "parameters": {
+          "radius_m": 18,
+          "target_building_id": "bldg_school_wing"
+        },
+        "primitive": "scan_orbit",
+        "requires_backend": true,
+        "telemetry_completion_check": "orbit_samples_collected"
+      },
+      {
+        "action_id": "a2",
+        "parameters": {
+          "duration_s": 5
+        },
+        "primitive": "hold_position",
+        "requires_backend": true,
+        "telemetry_completion_check": "hold_position_stability"
+      }
+    ],
+    "approval_required": true,
+    "backend_capability_status": "available",
+    "expert_validation": {
+      "approval_required": true,
+      "blocking_reasons": [],
+      "plan_id": "seed5_3_2_plan_scan_around_this_building",
+      "record_type": "ExpertValidationResult",
+      "safety_constraints_checked": [
+        "fixed primitive library membership",
+        "forbidden raw command fields",
+        "grounding for target-relative commands",
+        "altitude envelope",
+        "hazard/collision fixtures",
+        "approval gate requirement"
+      ],
+      "valid": true,
+      "warnings": [
+        "operator approval required before backend execution"
+      ]
+    },
+    "grounding_context": {
+      "drone_pose": {
+        "camera_mode": "simulated_rgb",
+        "gimbal_pitch_degrees": -34,
+        "heading_degrees": 72,
+        "id": "drone_alpha",
+        "x": 38,
+        "y": 38,
+        "z": 46
+      },
+      "map_frame": "local_enu_meters",
+      "selected_building_id": "bldg_school_wing",
+      "selected_roi_id": null,
+      "source_view": "map",
+      "timestamp_utc": "2026-06-10T12:28:15.727371+00:00"
+    },
+    "intent": "scan_building_orbit",
+    "plan_id": "seed5_3_2_plan_scan_around_this_building",
+    "related_command": "scan around this building",
+    "target": {
+      "building_id": "bldg_school_wing"
+    },
+    "validation_status": "valid"
+  },
+  "actual_px4_execution": true,
+  "approval_status": "approved_for_mavros2_offboard_execution",
+  "arm_service_result": {
+    "result": 0,
+    "success": true
+  },
+  "arm_service_success_observed": true,
+  "armed_observed": true,
+  "camera_frame_after": {
+    "camera_status": {
+      "bridge_timestamp_utc": "2026-06-10T12:28:44.338136+00:00",
+      "dropped_frame_count_estimate": 0,
+      "encode_latency_ms": 12.717,
+      "fake_data_used": false,
+      "fps_estimate_hz": 30.317,
+      "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+      "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+      "frame_sequence": 2272,
+      "frame_sha256": "1498d1f2c1185412a24f87e05d4136d6ceea0005b2fd38d2ad5cc94bd8baf385",
+      "gazebo_sequence": 2271,
+      "gazebo_stamp": "125.896000000",
+      "height": 960,
+      "interval_max_ms": 80.17,
+      "interval_mean_ms": 32.985,
+      "interval_min_ms": 14.127,
+      "pixel_format": 3,
+      "status": "live",
+      "stream_endpoint": "/api/live/camera/stream.mjpg",
+      "subscriber_mode": "gz_transport13_persistent_subscriber",
+      "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+      "topic_short_label": "x500 mono cam",
+      "ui_frame_height": 480,
+      "ui_frame_width": 640,
+      "width": 1280
+    },
+    "captured_at_utc": "2026-06-10T12:28:44.368269+00:00",
+    "label": "after",
+    "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_after.jpg",
+    "size_bytes": 9912,
+    "source_available": true
+  },
+  "camera_frame_before": {
+    "camera_status": {
+      "bridge_timestamp_utc": "2026-06-10T12:28:16.487322+00:00",
+      "dropped_frame_count_estimate": 0,
+      "encode_latency_ms": 13.297,
+      "fake_data_used": false,
+      "fps_estimate_hz": 30.308,
+      "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+      "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+      "frame_sequence": 1428,
+      "frame_sha256": "7a732165905e9f2e2df9b294cc4628cd8b4a4a7cf3f8e77a03046bd24c8e0f71",
+      "gazebo_sequence": 1427,
+      "gazebo_stamp": "98.44000000",
+      "height": 960,
+      "interval_max_ms": 82.352,
+      "interval_mean_ms": 32.994,
+      "interval_min_ms": 14.554,
+      "pixel_format": 3,
+      "status": "live",
+      "stream_endpoint": "/api/live/camera/stream.mjpg",
+      "subscriber_mode": "gz_transport13_persistent_subscriber",
+      "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+      "topic_short_label": "x500 mono cam",
+      "ui_frame_height": 480,
+      "ui_frame_width": 640,
+      "width": 1280
+    },
+    "captured_at_utc": "2026-06-10T12:28:16.517212+00:00",
+    "label": "before",
+    "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_before.jpg",
+    "size_bytes": 8297,
+    "source_available": true
+  },
+  "claim_boundary": "MAVROS2 OFFBOARD local position setpoint execution for flight primitives; return-home may use MAVROS2 RTL/LAND mode fallback; not PX4 AUTO.MISSION upload/start.",
+  "command_intent": "scan_building_orbit",
+  "command_specific_path_distinct": "mavros2_offboard_scan_segments",
+  "command_text": "scan around this building",
+  "compact_target_reached_within_1_5m": true,
+  "completed_at_utc": "2026-06-10T12:28:48.677881+00:00",
+  "execution_policy": {
+    "actual_px4_execution": true,
+    "camera_roi_action_only": false,
+    "claim_boundary": "MAVROS2 OFFBOARD setpoint execution for flight primitives; camera/ROI action only for zoom_roi; not PX4 AUTO.MISSION upload/start.",
+    "command_intent": "scan_building_orbit",
+    "execution_class": "mavros2_offboard_scan_segments",
+    "executor_path": "mavros2_offboard_scan_segments",
+    "gazebo_set_pose_fallback_used": false,
+    "no_px4_mission_upload_claim": true,
+    "px4_mission_start_expected": false,
+    "px4_mission_upload_expected": false
+  },
+  "execution_run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "execution_type": "mavros2_offboard_setpoint",
+  "executor_path": "mavros2_offboard_scan_segments",
+  "expert_validation": {
+    "approval_required": true,
+    "blocking_reasons": [],
+    "plan_id": "seed5_3_2_plan_scan_around_this_building",
+    "record_type": "ExpertValidationResult",
+    "safety_constraints_checked": [
+      "fixed primitive library membership",
+      "forbidden raw command fields",
+      "grounding for target-relative commands",
+      "altitude envelope",
+      "hazard/collision fixtures",
+      "approval gate requirement"
+    ],
+    "valid": true,
+    "warnings": [
+      "operator approval required before backend execution"
+    ]
+  },
+  "failure_reason": null,
+  "final_position_enu_m": {
+    "phase": "target_hover",
+    "x": 2.4896297454833984,
+    "y": 1.3283271789550781,
+    "z": 2.992274761199951
+  },
+  "gazebo_set_pose_fallback_used": false,
+  "goto_completed": true,
+  "goto_stage_results": [
+    {
+      "camera_frame_evidence": {
+        "camera_status": {
+          "bridge_timestamp_utc": "2026-06-10T12:28:34.308502+00:00",
+          "dropped_frame_count_estimate": 0,
+          "encode_latency_ms": 13.139,
+          "fake_data_used": false,
+          "fps_estimate_hz": 30.306,
+          "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+          "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+          "frame_sequence": 1968,
+          "frame_sha256": "1ba3a05addeb93f9755e0d096e55abd4ead5d56c26dcd62d986848faeea016fc",
+          "gazebo_sequence": 1967,
+          "gazebo_stamp": "115.864000000",
+          "height": 960,
+          "interval_max_ms": 72.452,
+          "interval_mean_ms": 32.997,
+          "interval_min_ms": 13.663,
+          "pixel_format": 3,
+          "status": "live",
+          "stream_endpoint": "/api/live/camera/stream.mjpg",
+          "subscriber_mode": "gz_transport13_persistent_subscriber",
+          "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+          "topic_short_label": "x500 mono cam",
+          "ui_frame_height": 480,
+          "ui_frame_width": 640,
+          "width": 1280
+        },
+        "captured_at_utc": "2026-06-10T12:28:34.333369+00:00",
+        "label": "segment_1",
+        "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_segment_1.jpg",
+        "size_bytes": 9385,
+        "source_available": true
+      },
+      "distance_to_segment_target_m": 0.9549231588827285,
+      "final_position_enu_m": {
+        "phase": "mavros2_offboard_scan_segments_segment_1",
+        "x": 0.19800356030464172,
+        "y": 0.13557735085487366,
+        "z": 2.958770990371704
+      },
+      "reached_within_0_9m": true,
+      "reason": null,
+      "segment_id": "scan_segment_1",
+      "segment_index": 1,
+      "target_enu_m": {
+        "x": 0.9314730984806499,
+        "y": 0.7456600048481764,
+        "z": 3.0
+      }
+    },
+    {
+      "camera_frame_evidence": {
+        "camera_status": {
+          "bridge_timestamp_utc": "2026-06-10T12:28:35.927395+00:00",
+          "dropped_frame_count_estimate": 0,
+          "encode_latency_ms": 12.954,
+          "fake_data_used": false,
+          "fps_estimate_hz": 30.3,
+          "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+          "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+          "frame_sequence": 2017,
+          "frame_sha256": "3c8b52b3317b56e15bef888fca3252aba681fd69bd5ab22044f411a2c6f8f61d",
+          "gazebo_sequence": 2016,
+          "gazebo_stamp": "117.484000000",
+          "height": 960,
+          "interval_max_ms": 70.587,
+          "interval_mean_ms": 33.004,
+          "interval_min_ms": 13.663,
+          "pixel_format": 3,
+          "status": "live",
+          "stream_endpoint": "/api/live/camera/stream.mjpg",
+          "subscriber_mode": "gz_transport13_persistent_subscriber",
+          "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+          "topic_short_label": "x500 mono cam",
+          "ui_frame_height": 480,
+          "ui_frame_width": 640,
+          "width": 1280
+        },
+        "captured_at_utc": "2026-06-10T12:28:35.957771+00:00",
+        "label": "segment_2",
+        "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_segment_2.jpg",
+        "size_bytes": 11763,
+        "source_available": true
+      },
+      "distance_to_segment_target_m": 0.9026026058903512,
+      "final_position_enu_m": {
+        "phase": "mavros2_offboard_scan_segments_segment_2",
+        "x": 0.9219008684158325,
+        "y": 0.8199171423912048,
+        "z": 2.9805266857147217
+      },
+      "reached_within_0_9m": true,
+      "reason": null,
+      "segment_id": "scan_segment_2",
+      "segment_index": 2,
+      "target_enu_m": {
+        "x": 1.1938381284396535,
+        "y": 1.6803602728777793,
+        "z": 3.0
+      }
+    },
+    {
+      "camera_frame_evidence": {
+        "camera_status": {
+          "bridge_timestamp_utc": "2026-06-10T12:28:38.302383+00:00",
+          "dropped_frame_count_estimate": 0,
+          "encode_latency_ms": 12.846,
+          "fake_data_used": false,
+          "fps_estimate_hz": 30.3,
+          "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+          "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+          "frame_sequence": 2089,
+          "frame_sha256": "687e95e0913cc9400efbf26a3ad4da54dcad677bb84f5cebf6d09ff9c0bddc42",
+          "gazebo_sequence": 2088,
+          "gazebo_stamp": "119.860000000",
+          "height": 960,
+          "interval_max_ms": 70.587,
+          "interval_mean_ms": 33.003,
+          "interval_min_ms": 13.663,
+          "pixel_format": 3,
+          "status": "live",
+          "stream_endpoint": "/api/live/camera/stream.mjpg",
+          "subscriber_mode": "gz_transport13_persistent_subscriber",
+          "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+          "topic_short_label": "x500 mono cam",
+          "ui_frame_height": 480,
+          "ui_frame_width": 640,
+          "width": 1280
+        },
+        "captured_at_utc": "2026-06-10T12:28:38.314487+00:00",
+        "label": "segment_3",
+        "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_segment_3.jpg",
+        "size_bytes": 9213,
+        "source_available": true
+      },
+      "distance_to_segment_target_m": 0.9975643047510377,
+      "final_position_enu_m": {
+        "phase": "mavros2_offboard_scan_segments_segment_3",
+        "x": 1.5501834154129028,
+        "y": 1.6098754405975342,
+        "z": 3.000856399536133
+      },
+      "reached_within_0_9m": true,
+      "reason": null,
+      "segment_id": "scan_segment_3",
+      "segment_index": 3,
+      "target_enu_m": {
+        "x": 2.51265736435227,
+        "y": 1.3476204000238283,
+        "z": 3.0
+      }
+    }
+  ],
+  "hover_at_target_s": 5.2,
+  "initial_position_enu_m": {
+    "x": 0.009698450565338135,
+    "y": -0.022670326754450798,
+    "z": 0.07704731822013855
+  },
+  "land_or_rtl_action": "AUTO.LAND",
+  "land_or_rtl_completed": true,
+  "land_or_rtl_result": {
+    "mode_sent": true
+  },
+  "mavlink_upload_ack": null,
+  "mavros_state_events_path": "artifacts/px4_execution/seed5_4_mavros_state_events.jsonl",
+  "min_distance_to_target_m": 0.031019009083068053,
+  "mission_preview": {
+    "compact_execution_segments": [
+      {
+        "action": "scan_orbit_segment",
+        "look_at_target_enu": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "offset_enu_m": {
+          "x": 0.9217746479153117,
+          "y": 0.7683303316026272,
+          "z": 3.0
+        },
+        "segment_id": "scan_segment_1",
+        "target_enu_m": {
+          "x": 2.9190948717478147,
+          "y": 2.7516625334411207,
+          "z": 3.0
+        }
+      },
+      {
+        "action": "scan_orbit_segment",
+        "look_at_target_enu": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "offset_enu_m": {
+          "x": 1.1841396778743154,
+          "y": 1.7030305996322301,
+          "z": 3.0
+        },
+        "segment_id": "scan_segment_2",
+        "target_enu_m": {
+          "x": 3.1814599017068184,
+          "y": 3.6863628014707235,
+          "z": 3.0
+        }
+      },
+      {
+        "action": "scan_orbit_segment",
+        "look_at_target_enu": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "offset_enu_m": {
+          "x": 2.502958913786932,
+          "y": 1.3702907267782791,
+          "z": 3.0
+        },
+        "segment_id": "scan_segment_3",
+        "target_enu_m": {
+          "x": 4.500279137619435,
+          "y": 3.3536229286167725,
+          "z": 3.0
+        }
+      }
+    ],
+    "compact_execution_target": {
+      "x": 2.502958913786932,
+      "y": 1.3702907267782791,
+      "z": 3.0
+    },
+    "preview_id": "seed5_4_preview_seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6",
+    "preview_kind": "selected_building_scan_segments",
+    "preview_waypoint_flown_by_px4": false,
+    "selected_context": {
+      "building_id": "bldg_school_wing",
+      "roi_id": null,
+      "source_view": "map"
+    },
+    "viewpoint_computation": {
+      "behind_reference": "far side of selected building along the current drone-to-building direction",
+      "building_geometry_enu": {
+        "center": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "condition": "damaged",
+        "height": 24.0,
+        "id": "bldg_school_wing",
+        "label": "School Wing",
+        "priority": "search",
+        "width": 32.0,
+        "x": 58.0,
+        "y": 50.0
+      },
+      "claim_boundary": "Seed 5.4.2 executes a compact three-segment MAVROS2 OFFBOARD scan path around the selected building; not PX4 AUTO.MISSION.",
+      "compact_execution_segments": [
+        {
+          "action": "scan_orbit_segment",
+          "look_at_target_enu": {
+            "x": 74.0,
+            "y": 62.0
+          },
+          "offset_enu_m": {
+            "x": 0.9217746479153117,
+            "y": 0.7683303316026272,
+            "z": 3.0
+          },
+          "segment_id": "scan_segment_1",
+          "target_enu_m": {
+            "x": 2.9190948717478147,
+            "y": 2.7516625334411207,
+            "z": 3.0
+          }
+        },
+        {
+          "action": "scan_orbit_segment",
+          "look_at_target_enu": {
+            "x": 74.0,
+            "y": 62.0
+          },
+          "offset_enu_m": {
+            "x": 1.1841396778743154,
+            "y": 1.7030305996322301,
+            "z": 3.0
+          },
+          "segment_id": "scan_segment_2",
+          "target_enu_m": {
+            "x": 3.1814599017068184,
+            "y": 3.6863628014707235,
+            "z": 3.0
+          }
+        },
+        {
+          "action": "scan_orbit_segment",
+          "look_at_target_enu": {
+            "x": 74.0,
+            "y": 62.0
+          },
+          "offset_enu_m": {
+            "x": 2.502958913786932,
+            "y": 1.3702907267782791,
+            "z": 3.0
+          },
+          "segment_id": "scan_segment_3",
+          "target_enu_m": {
+            "x": 4.500279137619435,
+            "y": 3.3536229286167725,
+            "z": 3.0
+          }
+        }
+      ],
+      "compact_mapped_local_offset_enu_m": {
+        "x": 2.458065727774165,
+        "y": 2.048880884273673,
+        "z": 3.0
+      },
+      "compact_target_direction_dot_full_viewpoint": 1.0,
+      "compact_target_distance_threshold_m": 1.5,
+      "current_world_pose_enu": {
+        "source": "mavros2_live_bridge",
+        "x": 1.997320223832503,
+        "y": 1.9833322018384933,
+        "z": 0.07106569409370422
+      },
+      "formula": {
+        "compact_offboard_offset": "unit_from_drone_to_building * compact_offset_m",
+        "new_full_viewpoint": "building_center + unit_from_drone_to_building * standoff_m",
+        "old_full_viewpoint": "building_center - unit_from_drone_to_building * standoff_m",
+        "unit_from_drone_to_building": "normalize(building_center - current_drone_pose_xy)"
+      },
+      "full_disaster_viewpoint_enu": {
+        "altitude_m": 8.0,
+        "x": 87.82661971872967,
+        "y": 73.5249549740394
+      },
+      "look_at_target_enu": {
+        "x": 74.0,
+        "y": 62.0
+      },
+      "old_formula_full_viewpoint_enu": {
+        "altitude_m": 8.0,
+        "x": 60.173380281270326,
+        "y": 50.47504502596059
+      },
+      "scan_segment_count": 3,
+      "selected_building_id": "bldg_school_wing",
+      "side": "orbit",
+      "standoff_m": 18.0,
+      "status": "computed",
+      "unit_from_drone_to_building": {
+        "x": 0.7681455399294265,
+        "y": 0.6402752763355227
+      }
+    },
+    "waypoints": [
+      {
+        "action": "scan_orbit_segment",
+        "altitude_m": 3.0,
+        "id": "scan_segment_1",
+        "x": 2.9190948717478147,
+        "y": 2.7516625334411207
+      },
+      {
+        "action": "scan_orbit_segment",
+        "altitude_m": 3.0,
+        "id": "scan_segment_2",
+        "x": 3.1814599017068184,
+        "y": 3.6863628014707235
+      },
+      {
+        "action": "scan_orbit_segment",
+        "altitude_m": 3.0,
+        "id": "scan_segment_3",
+        "x": 4.500279137619435,
+        "y": 3.3536229286167725
+      }
+    ],
+    "world_reference": {
+      "coordinate_frame": "local_enu_meters",
+      "scenario_id": "urban_collapse_v1"
+    }
+  },
+  "mission_start_ack": null,
+  "no_px4_mission_upload_claim": true,
+  "offboard_mode_observed": true,
+  "offboard_mode_observed_or_accepted": true,
+  "position_delta_m": 2.8240491298749277,
+  "position_trace_path": "artifacts/px4_execution/seed5_4_position_trace.jsonl",
+  "px4_auto_mission_upload_start_claimed": false,
+  "px4_controlled_motion_observed": true,
+  "px4_controlled_motion_threshold_m": 2.0,
+  "record_type": "seed5_4_2_actionplan_execution_run",
+  "result": "pass",
+  "run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "scan_segment_count": 3,
+  "scan_segments": [
+    {
+      "camera_frame_evidence": {
+        "camera_status": {
+          "bridge_timestamp_utc": "2026-06-10T12:28:34.308502+00:00",
+          "dropped_frame_count_estimate": 0,
+          "encode_latency_ms": 13.139,
+          "fake_data_used": false,
+          "fps_estimate_hz": 30.306,
+          "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+          "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+          "frame_sequence": 1968,
+          "frame_sha256": "1ba3a05addeb93f9755e0d096e55abd4ead5d56c26dcd62d986848faeea016fc",
+          "gazebo_sequence": 1967,
+          "gazebo_stamp": "115.864000000",
+          "height": 960,
+          "interval_max_ms": 72.452,
+          "interval_mean_ms": 32.997,
+          "interval_min_ms": 13.663,
+          "pixel_format": 3,
+          "status": "live",
+          "stream_endpoint": "/api/live/camera/stream.mjpg",
+          "subscriber_mode": "gz_transport13_persistent_subscriber",
+          "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+          "topic_short_label": "x500 mono cam",
+          "ui_frame_height": 480,
+          "ui_frame_width": 640,
+          "width": 1280
+        },
+        "captured_at_utc": "2026-06-10T12:28:34.333369+00:00",
+        "label": "segment_1",
+        "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_segment_1.jpg",
+        "size_bytes": 9385,
+        "source_available": true
+      },
+      "distance_to_segment_target_m": 0.9549231588827285,
+      "final_position_enu_m": {
+        "phase": "mavros2_offboard_scan_segments_segment_1",
+        "x": 0.19800356030464172,
+        "y": 0.13557735085487366,
+        "z": 2.958770990371704
+      },
+      "reached_within_0_9m": true,
+      "reason": null,
+      "segment_id": "scan_segment_1",
+      "segment_index": 1,
+      "target_enu_m": {
+        "x": 0.9314730984806499,
+        "y": 0.7456600048481764,
+        "z": 3.0
+      }
+    },
+    {
+      "camera_frame_evidence": {
+        "camera_status": {
+          "bridge_timestamp_utc": "2026-06-10T12:28:35.927395+00:00",
+          "dropped_frame_count_estimate": 0,
+          "encode_latency_ms": 12.954,
+          "fake_data_used": false,
+          "fps_estimate_hz": 30.3,
+          "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+          "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+          "frame_sequence": 2017,
+          "frame_sha256": "3c8b52b3317b56e15bef888fca3252aba681fd69bd5ab22044f411a2c6f8f61d",
+          "gazebo_sequence": 2016,
+          "gazebo_stamp": "117.484000000",
+          "height": 960,
+          "interval_max_ms": 70.587,
+          "interval_mean_ms": 33.004,
+          "interval_min_ms": 13.663,
+          "pixel_format": 3,
+          "status": "live",
+          "stream_endpoint": "/api/live/camera/stream.mjpg",
+          "subscriber_mode": "gz_transport13_persistent_subscriber",
+          "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+          "topic_short_label": "x500 mono cam",
+          "ui_frame_height": 480,
+          "ui_frame_width": 640,
+          "width": 1280
+        },
+        "captured_at_utc": "2026-06-10T12:28:35.957771+00:00",
+        "label": "segment_2",
+        "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_segment_2.jpg",
+        "size_bytes": 11763,
+        "source_available": true
+      },
+      "distance_to_segment_target_m": 0.9026026058903512,
+      "final_position_enu_m": {
+        "phase": "mavros2_offboard_scan_segments_segment_2",
+        "x": 0.9219008684158325,
+        "y": 0.8199171423912048,
+        "z": 2.9805266857147217
+      },
+      "reached_within_0_9m": true,
+      "reason": null,
+      "segment_id": "scan_segment_2",
+      "segment_index": 2,
+      "target_enu_m": {
+        "x": 1.1938381284396535,
+        "y": 1.6803602728777793,
+        "z": 3.0
+      }
+    },
+    {
+      "camera_frame_evidence": {
+        "camera_status": {
+          "bridge_timestamp_utc": "2026-06-10T12:28:38.302383+00:00",
+          "dropped_frame_count_estimate": 0,
+          "encode_latency_ms": 12.846,
+          "fake_data_used": false,
+          "fps_estimate_hz": 30.3,
+          "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+          "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+          "frame_sequence": 2089,
+          "frame_sha256": "687e95e0913cc9400efbf26a3ad4da54dcad677bb84f5cebf6d09ff9c0bddc42",
+          "gazebo_sequence": 2088,
+          "gazebo_stamp": "119.860000000",
+          "height": 960,
+          "interval_max_ms": 70.587,
+          "interval_mean_ms": 33.003,
+          "interval_min_ms": 13.663,
+          "pixel_format": 3,
+          "status": "live",
+          "stream_endpoint": "/api/live/camera/stream.mjpg",
+          "subscriber_mode": "gz_transport13_persistent_subscriber",
+          "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+          "topic_short_label": "x500 mono cam",
+          "ui_frame_height": 480,
+          "ui_frame_width": 640,
+          "width": 1280
+        },
+        "captured_at_utc": "2026-06-10T12:28:38.314487+00:00",
+        "label": "segment_3",
+        "path": "artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/camera_segment_3.jpg",
+        "size_bytes": 9213,
+        "source_available": true
+      },
+      "distance_to_segment_target_m": 0.9975643047510377,
+      "final_position_enu_m": {
+        "phase": "mavros2_offboard_scan_segments_segment_3",
+        "x": 1.5501834154129028,
+        "y": 1.6098754405975342,
+        "z": 3.000856399536133
+      },
+      "reached_within_0_9m": true,
+      "reason": null,
+      "segment_id": "scan_segment_3",
+      "segment_index": 3,
+      "target_enu_m": {
+        "x": 2.51265736435227,
+        "y": 1.3476204000238283,
+        "z": 3.0
+      }
+    }
+  ],
+  "schema_version": "seed5_4_2/v1",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "selected_building_id": "bldg_school_wing",
+  "selected_context": {
+    "building_id": "bldg_school_wing",
+    "roi_id": null,
+    "source_view": "map"
+  },
+  "selected_roi_id": null,
+  "set_mode_result": {
+    "mode_sent": true
+  },
+  "simulation_health_param_setup": {
+    "controller_tuning_changed": false,
+    "parameters": {
+      "CBRK_SUPPLY_CHK": {
+        "result": {
+          "param_id": "CBRK_SUPPLY_CHK",
+          "requested_integer_value": 894281,
+          "returned_integer_value": 894281,
+          "returned_type": 2,
+          "success": true
+        },
+        "success": true
+      },
+      "COM_ARM_CHK_ESCS": {
+        "result": {
+          "param_id": "COM_ARM_CHK_ESCS",
+          "requested_integer_value": 0,
+          "returned_integer_value": 0,
+          "returned_type": 2,
+          "success": true
+        },
+        "success": true
+      },
+      "FD_ACT_EN": {
+        "result": {
+          "param_id": "FD_ACT_EN",
+          "requested_integer_value": 0,
+          "returned_integer_value": 0,
+          "returned_type": 2,
+          "success": true
+        },
+        "success": true
+      },
+      "FD_ESCS_EN": {
+        "result": {
+          "param_id": "FD_ESCS_EN",
+          "requested_integer_value": 0,
+          "returned_integer_value": 0,
+          "returned_type": 2,
+          "success": true
+        },
+        "success": true
+      }
+    },
+    "set_via": "MAVROS2 /mavros/param/set ParamSetV2"
+  },
+  "started_at_utc": "2026-06-10T12:28:15.728022+00:00",
+  "success": true,
+  "takeoff_reached": true,
+  "target_distance_m": 0.031019009083068053,
+  "target_or_viewpoint_within_threshold": true
+}

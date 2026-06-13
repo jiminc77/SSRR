@@ -1,0 +1,168 @@
+{
+  "created_at_utc": "2026-06-10T12:30:53.277388+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "failures": [],
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_seed6_gate_scan",
+  "rows": [
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_acceptance_qa.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_actionplan_execution_run.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_artifact_preservation_audit.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_artifact_preservation_before.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_blocked_or_repair_reason.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_camera_fps_source.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_chrome.log",
+      "type": ".log"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_claim_boundary_audit.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_cleanup_after.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_final_live_demo_readiness_repair.yaml",
+      "type": ".yaml"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_handoff.md",
+      "type": ".md"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_live_bridge_probe.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_live_freshness_qa.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_live_stack_startup.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_mavros_probe.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_mavros_state_events.jsonl",
+      "type": ".jsonl"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_no_auto_mission_claim_scan.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_no_set_pose_scan.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_parser_execution_source_ui_audit.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_position_trace.jsonl",
+      "type": ".jsonl"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_repair_required.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_representative_live_flow.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_representative_live_flow_trace.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_run_context.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_run_id_correlation_audit.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_secret_redaction_scan.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_seed6_gate_scan.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_seed_spec_qa.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_ui_screenshot_qa.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "artifacts/px4_execution/seed5_4_4_web_startup.json",
+      "type": ".json"
+    },
+    {
+      "ok": true,
+      "path": "scripts/seed5_4_4_run_all.py",
+      "type": ".py"
+    }
+  ],
+  "seed6_allowed": false,
+  "seed6_started": false
+}

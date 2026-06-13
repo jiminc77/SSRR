@@ -1,0 +1,22 @@
+{
+  "cleanup_before": {
+    "after": "",
+    "before": "",
+    "clean": true
+  },
+  "created_at_utc": "2026-06-10T12:26:31.800773+00:00",
+  "cwd": "/home/jimin/Codex/Project-2",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "expected_sha256": "49b327ac96fa4dd8af5dd2fe596c39fd9781da5ed9d98bd1dd9c4be74117a284",
+  "local_mac_files_modified": false,
+  "ooo_mcp_start_failed_remote_cwd_validation": true,
+  "paper_writing_started": false,
+  "record_type": "seed5_4_4_run_context",
+  "remote_project_root_ok": true,
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "source_seed_path": "artifacts/px4_execution/seed5_4_4_final_live_demo_readiness_repair.yaml",
+  "source_seed_sha256": "49b327ac96fa4dd8af5dd2fe596c39fd9781da5ed9d98bd1dd9c4be74117a284",
+  "source_seed_sha256_ok": true
+}

@@ -1,0 +1,89 @@
+{
+  "boolean_gates": [
+    {
+      "name": "live_stack_startup",
+      "passed": true
+    },
+    {
+      "name": "live_freshness",
+      "passed": true
+    },
+    {
+      "name": "ui_source_label_repair",
+      "passed": true
+    },
+    {
+      "name": "representative_live_flow",
+      "passed": true
+    },
+    {
+      "name": "run_id_correlation",
+      "passed": true
+    },
+    {
+      "name": "claim_boundary",
+      "passed": true
+    },
+    {
+      "name": "screenshot_qa",
+      "passed": true
+    },
+    {
+      "name": "artifact_preservation",
+      "passed": true
+    },
+    {
+      "name": "secret_redaction",
+      "passed": true
+    },
+    {
+      "name": "no_set_pose",
+      "passed": true
+    },
+    {
+      "name": "no_auto_mission",
+      "passed": true
+    },
+    {
+      "name": "seed6_gate",
+      "passed": true
+    }
+  ],
+  "created_at_utc": "2026-06-10T12:30:53.277639+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "failure_reason": null,
+  "metric_gates": [
+    {
+      "comparator": ">=",
+      "name": "camera_fps",
+      "observed": 30.313,
+      "passed": true,
+      "threshold": 15,
+      "units": "Hz"
+    },
+    {
+      "comparator": "<=",
+      "name": "latest_camera_age",
+      "observed": 0.013,
+      "passed": true,
+      "threshold": 0.5,
+      "units": "seconds"
+    },
+    {
+      "comparator": "<=",
+      "name": "latest_telemetry_age",
+      "observed": 0.01,
+      "passed": true,
+      "threshold": 1.0,
+      "units": "seconds"
+    }
+  ],
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_acceptance_qa",
+  "representative_run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "status": "pass"
+}

@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "deterministic_smoke_not_claimed_as_oauth_execution": true,
+    "no_auto_mission_claim": true,
+    "no_set_pose_fallback": true,
+    "return_home_not_reclaimed": true,
+    "scan_compact_three_segment_only": true,
+    "seed6_false": true,
+    "stop_hover_not_reclaimed": true
+  },
+  "claim_boundary": "MAVROS2 OFFBOARD setpoint execution; no PX4 AUTO.MISSION upload/start; scan remains compact 3-segment reconnaissance.",
+  "created_at_utc": "2026-06-10T12:30:53.221683+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "execution_summary": {
+    "actual_px4_execution": true,
+    "executor_path": "mavros2_offboard_scan_segments",
+    "gazebo_set_pose_fallback_used": false,
+    "min_distance_to_target_m": 0.031019009083068053,
+    "no_px4_mission_upload_claim": true,
+    "return_home_degraded": null,
+    "rtl_mode_observed": null,
+    "run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+    "scan_segment_count": 3,
+    "success": true,
+    "target_distance_m": 0.031019009083068053
+  },
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_claim_boundary_audit",
+  "representative_command": "scan around this building",
+  "seed5_4_3_supported_claims": [
+    "Natural-language commands map to ActionPlan primitives with expert validation and approval gating.",
+    "Approved flight primitives execute through MAVROS2 OFFBOARD setpoint paths, not PX4 AUTO.MISSION upload/start.",
+    "check behind that building has selected-building-relative compact viewpoint movement evidence from Seed 5.4.2.",
+    "scan around this building has compact 3-segment reconnaissance evidence with camera frames.",
+    "zoom in on that area is a camera/ROI action with no PX4 flight side effects.",
+    "hover here, hold position, and stop and hover current-position hold flows do not require selected building context."
+  ],
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "source_seed5_4_3_claim_boundary": "artifacts/px4_execution/seed5_4_3_claim_boundary_final.json"
+}

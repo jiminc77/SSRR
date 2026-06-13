@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
+
+# Local editor/system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets / local auth
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+auth.json
+.codex/
+.agents/
+
+# External simulator repos and generated builds
+external/
+PX4-Autopilot/
+build/
+rootfs/
+*.ulg
+*.bag
+*.db3
+
+# Runtime logs and pids
+*.log
+*.pid
+
+# Stale/generated drafts and backup snapshots
+paper/
+scripts/*.before_*
+
+# Generated paper/build outputs
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdf
+
+# Artifact policy: ignore by default, then include curated final evidence.
+artifacts/**
+!artifacts/
+!artifacts/README.md
+!artifacts/px4_execution/
+!artifacts/px4_execution/seed5_4_4_*.json
+!artifacts/px4_execution/seed5_4_4_*.jsonl
+!artifacts/px4_execution/seed5_4_4_*.png
+!artifacts/px4_execution/seed5_4_4_*.yaml
+!artifacts/px4_execution/seed5_4_4_handoff.md
+!artifacts/px4_execution/seed5_4_runs/
+!artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/
+!artifacts/px4_execution/seed5_4_runs/seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6/**
+
+# Stale repair markers from failed intermediate Seed 5.4.4 attempts; final pass is in acceptance_qa.
+artifacts/px4_execution/seed5_4_4_blocked_or_repair_reason.json
+artifacts/px4_execution/seed5_4_4_repair_required.json

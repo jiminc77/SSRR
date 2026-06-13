@@ -1,0 +1,116 @@
+{
+  "camera_bridge_process": {
+    "pattern": "[p]ython3 scripts/seed5_1_live_bridge.py",
+    "pid_count": 2,
+    "pids": [
+      4039357,
+      4039358
+    ],
+    "running": true
+  },
+  "camera_status": {
+    "bridge_timestamp_utc": "2026-06-10T12:27:30.949903+00:00",
+    "dropped_frame_count_estimate": 0,
+    "encode_latency_ms": 15.453,
+    "fake_data_used": false,
+    "fps_estimate_hz": 30.631,
+    "frame_jpeg_path": "artifacts/px4_execution/seed5_1_live_camera_latest.jpg",
+    "frame_path": "artifacts/px4_execution/seed5_1_live_camera_latest.png",
+    "frame_sequence": 48,
+    "frame_sha256": "7a732165905e9f2e2df9b294cc4628cd8b4a4a7cf3f8e77a03046bd24c8e0f71",
+    "freshness": {
+      "age_seconds": 0.013,
+      "bridge_process_running": true,
+      "fresh": true,
+      "max_age_seconds": 2.0,
+      "reason": null
+    },
+    "gazebo_sequence": 47,
+    "gazebo_stamp": "52.504000000",
+    "height": 960,
+    "interval_max_ms": 114.065,
+    "interval_mean_ms": 32.646,
+    "interval_min_ms": 17.913,
+    "last_update_age_seconds": 0.013,
+    "live": true,
+    "pixel_format": 3,
+    "status": "live",
+    "stream_endpoint": "/api/live/camera/stream.mjpg",
+    "stream_kind": "gazebo_camera",
+    "subscriber_mode": "gz_transport13_persistent_subscriber",
+    "topic": "/world/urban_collapse_v1/model/x500_mono_cam_0/link/camera_link/sensor/imager/image",
+    "topic_short_label": "x500 mono cam",
+    "ui_frame_height": 480,
+    "ui_frame_width": 640,
+    "width": 1280
+  },
+  "created_at_utc": "2026-06-10T12:27:30.963685+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_live_bridge_probe",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "telemetry_bridge_process": {
+    "pattern": "[p]ython3 scripts/seed5_4_mavros_pose_live_bridge.py",
+    "pid_count": 2,
+    "pids": [
+      4039359,
+      4039360
+    ],
+    "running": true
+  },
+  "telemetry_status": {
+    "attitude_update_age_seconds": 0.0,
+    "fake_data_used": false,
+    "freshness": {
+      "age_seconds": 0.01,
+      "bridge_process_running": true,
+      "fresh": true,
+      "max_age_seconds": 1.0,
+      "reason": null
+    },
+    "heading_age_seconds": 0.0,
+    "heading_source": "PX4 ATTITUDE.yaw",
+    "heading_source_message_type": "MAVROS_IMU",
+    "heading_yaw_deg": 354.07553617608903,
+    "incident_origin_enu_m": {
+      "x": 2.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    "last_update_age_seconds": 0.01,
+    "live": true,
+    "local_position_enu": {
+      "x": 0.004739752504974604,
+      "y": -0.013598084449768066,
+      "z": 0.06507472693920135
+    },
+    "local_position_ned": {
+      "x": -0.013598084449768066,
+      "y": 0.004739752504974604,
+      "z": -0.06507472693920135
+    },
+    "source_message_type": "MAVROS_LOCAL_POSITION_POSE",
+    "source_message_types": [
+      "MAVROS_LOCAL_POSITION_POSE",
+      "MAVROS_IMU"
+    ],
+    "status": "live",
+    "stream_kind": "mavlink_local_position_ned",
+    "telemetry_bridge": "seed5_4_mavros_pose_live_bridge",
+    "timestamp_utc": "2026-06-10T12:27:30.952796+00:00",
+    "velocity_enu": {
+      "vx": -0.00902164913713932,
+      "vy": 0.009594135917723179,
+      "vz": 0.0024218743201345205
+    },
+    "velocity_not_used_for_heading": true,
+    "world_position_enu_m": {
+      "x": 2.0047397525049746,
+      "y": 1.986401915550232,
+      "z": 0.06507472693920135
+    }
+  }
+}

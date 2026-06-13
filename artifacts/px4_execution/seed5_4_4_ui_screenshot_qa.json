@@ -1,0 +1,198 @@
+{
+  "checks": {
+    "backend_not_bridge_down": true,
+    "contradictory_claims_absent": true,
+    "desktop_exists": true,
+    "narrow_exists": true,
+    "source_labels_separated": true,
+    "visual_overflow_count_zero": true
+  },
+  "contradictory_claims": [],
+  "created_at_utc": "2026-06-10T12:30:53.222274+00:00",
+  "desktop_path": "artifacts/px4_execution/seed5_4_4_ui_desktop.png",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "final_dom": {
+    "backend-status": "Fresh camera + telemetry",
+    "camera-status": "Live",
+    "camera-topic": "x500 mono cam 0 camera",
+    "claim-execution-source": "smoke/cache 7/7",
+    "claim-parser-source": "Parser QA: OAuth 7/7",
+    "claim-return-home": "Land fallback",
+    "claim-scan-boundary": "3-segment recon",
+    "claim-stop-hover": "Hold only",
+    "execution-mode-summary": "MAVROS2 OFFBOARD",
+    "execution-status-badge": "succeeded",
+    "job-state-summary": "succeeded",
+    "parser-status": "Parsed",
+    "rtl-summary": "Landed",
+    "run-id-summary": "...a287f1c6c6",
+    "selected-building": "School Wing (bldg_school_wing)",
+    "selected-roi": "No ROI selected",
+    "target-distance-summary": "0.031 m"
+  },
+  "narrow_path": "artifacts/px4_execution/seed5_4_4_ui_narrow.png",
+  "overflow_rows": [],
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_ui_screenshot_qa",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "stale_live_badge": false,
+  "unwanted_markers": false,
+  "visual_overlap_checks": [
+    {
+      "height": 18.875,
+      "id": "backend-status",
+      "overflow": false,
+      "scrollHeight": 19,
+      "scrollWidth": 326,
+      "text": "Fresh camera + telemetry",
+      "width": 326
+    },
+    {
+      "height": 21.390625,
+      "id": "camera-status",
+      "overflow": false,
+      "scrollHeight": 21,
+      "scrollWidth": 344,
+      "text": "Live",
+      "width": 344
+    },
+    {
+      "height": 15.4375,
+      "id": "camera-topic",
+      "overflow": false,
+      "scrollHeight": 15,
+      "scrollWidth": 302,
+      "text": "x500 mono cam 0 camera",
+      "width": 302
+    },
+    {
+      "height": 22.71875,
+      "id": "selected-building",
+      "overflow": false,
+      "scrollHeight": 23,
+      "scrollWidth": 344,
+      "text": "School Wing (bldg_school_wing)",
+      "width": 344
+    },
+    {
+      "height": 22.71875,
+      "id": "selected-roi",
+      "overflow": false,
+      "scrollHeight": 23,
+      "scrollWidth": 344,
+      "text": "No ROI selected",
+      "width": 344
+    },
+    {
+      "height": 15.75,
+      "id": "claim-parser-source",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "Parser QA: OAuth 7/7",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "claim-execution-source",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "smoke/cache 7/7",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "claim-return-home",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "Land fallback",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "claim-stop-hover",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "Hold only",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "claim-scan-boundary",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "3-segment recon",
+      "width": 204
+    },
+    {
+      "height": 21.390625,
+      "id": "parser-status",
+      "overflow": false,
+      "scrollHeight": 21,
+      "scrollWidth": 344,
+      "text": "Parsed",
+      "width": 344
+    },
+    {
+      "height": 15.75,
+      "id": "run-id-summary",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "...a287f1c6c6",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "execution-mode-summary",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "MAVROS2 OFFBOARD",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "job-state-summary",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "succeeded",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "target-distance-summary",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "0.031 m",
+      "width": 204
+    },
+    {
+      "height": 15.75,
+      "id": "rtl-summary",
+      "overflow": false,
+      "scrollHeight": 16,
+      "scrollWidth": 204,
+      "text": "Landed",
+      "width": 204
+    },
+    {
+      "height": 21.390625,
+      "id": "execution-status-badge",
+      "overflow": false,
+      "scrollHeight": 21,
+      "scrollWidth": 344,
+      "text": "succeeded",
+      "width": 344
+    }
+  ]
+}

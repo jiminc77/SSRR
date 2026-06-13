@@ -1,0 +1,470 @@
+seed_id: seed5_4_4_final_live_demo_readiness_repair
+version: 1
+created_at: "2026-06-10"
+remote_project_root: /home/jimin/Codex/Project-2
+project_root: /home/jimin/Codex/Project-2
+remote_execution_root: /home/jimin/Codex/Project-2
+local_seed_location_reference_only: /Users/jimin/Codex/Project-2
+local_workspace_reference_only: /Users/jimin/Codex/Project-2
+
+metadata:
+  title: "Seed 5.4.4: Final Live Demo Readiness repair"
+  milestone: "Seed 5.4.4"
+  mode: brownfield_repair
+  runnable_by_ooo_run: true
+  generated_only: true
+  ooo_run_executed_during_seed_generation: false
+  seed6_started: false
+  seed6_allowed: false
+  evaluation_started: false
+  paper_writing_started: false
+  primary_claim_boundary: >-
+    Final live demo readiness for natural-language/ActionPlan/validator/approval integration with
+    MAVROS2 OFFBOARD setpoint execution and camera/ROI actions. This is not Seed 6, not evaluation,
+    not paper writing, and not PX4 AUTO.MISSION upload/start evidence.
+
+objective: >-
+  Verify that the accepted disaster-drone web demo can be started as a live operator demo before any
+  future Seed 6 work. The seed must repair misleading UI source labels, start and probe the live
+  PX4/Gazebo/MAVROS2/camera/telemetry/web stack, execute at least one safe representative browser flow
+  using OAuth parser evidence tied to the same run_id, and preserve the Seed 5.4.3 claim boundaries.
+
+brownfield_context:
+  accepted_previous_seeds:
+    seed5_4_2:
+      status: pass
+      summary: "Command-specific dispatcher passed with MAVROS2 OFFBOARD command semantics and preserved evidence."
+      key_artifacts:
+        - artifacts/px4_execution/seed5_4_2_acceptance_qa.json
+        - artifacts/px4_execution/seed5_4_2_command_matrix_qa.json
+        - artifacts/px4_execution/seed5_4_2_check_behind_run.json
+        - artifacts/px4_execution/seed5_4_2_scan_around_run.json
+        - artifacts/px4_execution/seed5_4_2_zoom_roi_run.json
+        - artifacts/px4_execution/seed5_4_2_return_home_run.json
+        - artifacts/px4_execution/seed5_4_2_hover_here_run.json
+        - artifacts/px4_execution/seed5_4_2_hold_position_run.json
+        - artifacts/px4_execution/seed5_4_2_stop_and_hover_run.json
+        - artifacts/px4_execution/seed5_4_2_no_set_pose_scan.json
+        - artifacts/px4_execution/seed5_4_2_ui_desktop.png
+        - artifacts/px4_execution/seed5_4_2_ui_narrow.png
+    seed5_4_3:
+      status: pass
+      summary: "Claim-boundary/evidence consistency passed."
+      key_artifacts:
+        - artifacts/px4_execution/seed5_4_3_acceptance_qa.json
+        - artifacts/px4_execution/seed5_4_3_claim_boundary_final.json
+        - artifacts/px4_execution/seed5_4_3_parser_source_matrix.json
+        - artifacts/px4_execution/seed5_4_3_return_home_claim_audit.json
+        - artifacts/px4_execution/seed5_4_3_stop_hover_claim_audit.json
+        - artifacts/px4_execution/seed5_4_3_scan_recon_claim_audit.json
+        - artifacts/px4_execution/seed5_4_3_ui_desktop.png
+        - artifacts/px4_execution/seed5_4_3_ui_narrow.png
+  cleanup_archive:
+    path: artifacts/px4_execution/archive_unused_pre_seed5_4_2_20260610T074543Z
+    must_preserve: true
+  known_claim_boundaries:
+    execution_mode: "MAVROS2 OFFBOARD setpoint execution and camera/ROI action only."
+    no_px4_auto_mission_upload_start_claim: true
+    no_gazebo_set_pose_fallback: true
+    return_home_boundary: "RTL requested, RTL mode not observed, AUTO.LAND or land fallback completed."
+    stop_hover_boundary: "No-active-job hold evidence only; not active-job abort or emergency stop."
+    scan_boundary: "Compact 3-segment reconnaissance only; not full orbit, full coverage, or victim detection."
+    parser_source_boundary: >-
+      OAuth parser evidence exists for seven commands in Seed 5.4.3, while Seed 5.4.2 execution
+      wrapper artifacts remain deterministic smoke/cache evidence. UI must show these as separate facts.
+
+hard_constraints:
+  - All implementation, tests, screenshots, live stack probes, and artifact writes must happen only through SSH on AILAB-jimin or AILAB-jimin-remote under /home/jimin/Codex/Project-2.
+  - Do not modify local Mac files.
+  - Do not start Seed 6, evaluation, benchmark packaging, or paper writing.
+  - Preserve existing successful Seed 5.4.2 and Seed 5.4.3 artifacts and cleanup archive.
+  - Do not use Gazebo set_pose fallback in the default execution path.
+  - Do not claim PX4 AUTO.MISSION upload/start ACK.
+  - Do not claim deterministic smoke/cache execution wrappers as OAuth LLM-driven executions.
+  - Do not overclaim scan, RTL, or stop behavior.
+  - Do not print, store, screenshot, or write OAuth tokens, auth secrets, sudo password, or other credentials.
+  - If the live stack cannot start, OAuth parser cannot be verified, or flight becomes unsafe, write blocked/repair artifacts and do not false-pass.
+  - Keep seed6_started=false and seed6_allowed=false even if live demo readiness passes; the user must explicitly request Seed 6.
+
+scope:
+  include:
+    - Read Seed 5.4.2 and Seed 5.4.3 artifacts as brownfield evidence.
+    - Repair UI text so parser source and execution evidence source are shown separately.
+    - Start the live demo stack: PX4 SITL + Gazebo disaster world or closest compatible x500_mono_cam disaster world, MAVROS2 bridge, Gazebo camera live bridge, MAVROS/PX4 telemetry bridge, and web backend/UI.
+    - Probe live camera freshness, telemetry freshness, web health, and bridge process health.
+    - Run one representative browser flow with selected bldg_school_wing using either scan around this building or check behind that building.
+    - Require the representative flow parser step to use OAuth parser evidence, not deterministic smoke fallback.
+    - Gate execution behind preview and approval.
+    - Correlate parser source, preview, approval, execution, camera evidence, position trace, and UI status under one run_id.
+    - Capture desktop and narrow final screenshots.
+    - Write final live-readiness handoff and acceptance QA artifacts.
+  exclude:
+    - Seed 6, evaluation, benchmark packaging, paper writing, or claim packaging for publication.
+    - Full search coverage, full orbit, victim detection, human evaluation, or real drone demonstration.
+    - PX4 AUTO.MISSION upload/start implementation or claims.
+    - New low-level controller tuning beyond preserving the already-passing MAVROS2 OFFBOARD primitive behavior.
+    - Fixing RTL completion or active-job abort unless trivially evidenced during the representative safe run.
+
+implementation_guidance:
+  execution_driver_requirement:
+    required: true
+    required_path: scripts/seed5_4_4_run_all.py
+    recommended_path: scripts/seed5_4_4_run_all.py
+    runner_contract: >-
+      During ooo run, materialize or update a bounded driver script that implements the ordered_dag nodes,
+      writes every required artifact, exits 0 only when all pass gates are satisfied, exits nonzero for repair/blocked,
+      and starts no Seed 6/evaluation/paper-writing process.
+  prefer_existing_components:
+    live_camera_bridge: scripts/seed5_1_live_bridge.py
+    mavros_pose_bridge: scripts/seed5_4_mavros_pose_live_bridge.py
+    px4_mavros_launcher: scripts/seed5_3_5_launch_px4_mavros2.py
+    web_backend: sar_copilot/web_backend.py
+    seed5_4_flow_module: sar_copilot/seed5_4_flow.py
+    browser_flow_examples:
+      - scripts/seed5_4_1_interactive_flow_qa.js
+      - scripts/seed5_4_2_ui_flow_qa.js
+      - scripts/seed5_4_browser_flow_qa.js
+  live_stack_startup_notes:
+    - Prefer the existing disaster world/static-building setup from Seed 5.1/5.4 if compatible with x500_mono_cam and MAVROS2.
+    - If the full disaster world cannot be started safely, use the closest compatible x500_mono_cam disaster world variant and mark the limitation in seed5_4_4_live_stack_startup.json.
+    - Starting stack processes is allowed in this seed; starting Seed 6 or evaluation scripts is not.
+    - All started processes must be cleaned up or recorded with pid/status in cleanup artifacts.
+  representative_flow_priority:
+    primary_command: "scan around this building"
+    fallback_command: "check behind that building"
+    selected_building_id: bldg_school_wing
+    selected_roi_id: null
+    parser_path: /api/llm/parse
+    preview_path: /api/seed5_4/preview
+    approval_path: /api/seed5_4/approve
+    execution_status_path: /api/seed5_4/execution/status?run_id=<run_id>
+    no_deterministic_parser_fallback_for_pass: true
+
+ui_requirements:
+  parser_execution_source_display:
+    required_default_labels:
+      - "Parser QA: OAuth 7/7"
+      - "Execution evidence: smoke/cache wrappers 7/7"
+    forbidden_default_label: "OAuth 0 / smoke 7"
+    requirement: >-
+      The UI must distinguish parser QA coverage from execution-wrapper source. It may mention deterministic
+      smoke/cache wrappers, but it must not imply the accepted execution artifacts were OAuth LLM-driven unless
+      the representative live run artifact proves that specific run used OAuth parser evidence.
+  live_status_display:
+    required_when_fresh:
+      - backend status is not "Bridge down"
+      - camera badge is Live or Fresh only when camera age <= 0.5s and FPS gate passes
+      - telemetry badge is Live or Fresh only when telemetry age <= 1.0s
+    required_when_stale_or_blocked:
+      - UI must show Stale, Waiting, or Blocked rather than Live
+  screenshot_quality:
+    desktop_viewport: "1440x1000 or equivalent"
+    narrow_viewport: "390x900 or equivalent"
+    required_absences:
+      - text overlap
+      - clipped labels
+      - contradictory status
+      - stale Live badge
+      - AUTO.MISSION wording
+      - set_pose fallback claim
+
+acceptance_criteria:
+  - id: AC1_live_stack_startup_artifact
+    description: seed5_4_4_live_stack_startup.json exists and records live startup status for PX4/Gazebo, MAVROS2, camera bridge, telemetry bridge, and web backend.
+    pass_condition: >-
+      For final pass, artifact status must be pass and each required service must have pid or health proof, startup log path,
+      and cleanup plan. Blocked startup artifacts are valid evidence only for the blocked exit condition, never for final pass.
+  - id: AC2_live_freshness
+    description: /api/live/status reports fresh camera and telemetry during QA.
+    pass_condition: >-
+      seed5_4_4_live_freshness_qa.json shows camera_age_s <= 0.5, telemetry_age_s <= 1.0, camera_fps >= 15
+      over at least 10 seconds, backend_status != Bridge down, and stale_live_badge=false.
+  - id: AC3_ui_source_label_repair
+    description: UI no longer shows OAuth 0 / smoke 7 and separates parser QA from execution evidence.
+    pass_condition: >-
+      seed5_4_4_parser_execution_source_ui_audit.json shows Parser QA: OAuth 7/7 and Execution evidence:
+      smoke/cache wrappers 7/7, with deterministic_execution_claimed_as_oauth=false.
+  - id: AC4_representative_oauth_live_flow
+    description: One representative browser flow succeeds with OAuth parser evidence and approval-gated execution.
+    pass_condition: >-
+      For final pass, seed5_4_4_representative_live_flow.json records open UI, select bldg_school_wing, command entry,
+      OAuth parser evidence via /api/llm/parse, preview, approval, status polling, and succeeded final status. The same
+      run_id must bind parser, preview, approval, execution, camera evidence, position trace, and UI status. If OAuth parser
+      or safe execution is unavailable, the seed must exit repair/blocked and must not pass.
+  - id: AC5_run_id_correlation
+    description: Representative run_id correlation is explicit.
+    pass_condition: >-
+      seed5_4_4_run_id_correlation_audit.json links parser source artifact, ActionPlan/preview, approval,
+      execution status, position trace, camera evidence, UI screenshot, and claim boundary for exactly one canonical run_id.
+  - id: AC6_claim_boundary_preserved
+    description: Seed 5.4.3 claim boundaries remain accurate.
+    pass_condition: >-
+      seed5_4_4_claim_boundary_audit.json confirms no AUTO.MISSION claim, no set_pose fallback, scan compact only,
+      return-home degraded unless fresh RTL evidence exists, stop-hover no-active-job unless active abort evidence exists,
+      deterministic smoke not claimed as OAuth execution, seed6_started=false, seed6_allowed=false.
+  - id: AC7_screenshot_qa
+    description: Desktop and narrow screenshots show live camera/map/status without layout defects.
+    pass_condition: >-
+      seed5_4_4_ui_desktop.png and seed5_4_4_ui_narrow.png exist, and screenshot QA reports visual_overflow_count=0,
+      contradictory_claims=[], stale_live_badge=false, unwanted_markers=false, and current evidence summary is readable.
+  - id: AC8_artifact_preservation
+    description: Seed 5.4.2 and Seed 5.4.3 successful artifacts are preserved.
+    pass_condition: >-
+      Preservation audit shows no required Seed 5.4.2/5.4.3 artifact was deleted or overwritten except intentional UI/code changes;
+      cleanup archive remains present.
+  - id: AC9_no_secret_leakage
+    description: OAuth/sudo/secret values are never logged.
+    pass_condition: >-
+      Artifacts and logs created by this seed contain no auth token, sudo password, bearer token, refresh token, client secret,
+      or ~/.codex/auth.json contents.
+  - id: AC10_seed6_gate
+    description: Seed 6 remains explicitly not started and not allowed.
+    pass_condition: >-
+      All Seed 5.4.4 JSON/MD artifacts include seed6_started=false and seed6_allowed=false; screenshot/PNG artifacts are
+      covered by seed5_4_4_seed6_gate_scan.json. No evaluation or paper-writing artifact is created.
+
+required_artifacts:
+  - artifacts/px4_execution/seed5_4_4_live_stack_startup.json
+  - artifacts/px4_execution/seed5_4_4_live_freshness_qa.json
+  - artifacts/px4_execution/seed5_4_4_parser_execution_source_ui_audit.json
+  - artifacts/px4_execution/seed5_4_4_representative_live_flow.json
+  - artifacts/px4_execution/seed5_4_4_run_id_correlation_audit.json
+  - artifacts/px4_execution/seed5_4_4_claim_boundary_audit.json
+  - artifacts/px4_execution/seed5_4_4_ui_desktop.png
+  - artifacts/px4_execution/seed5_4_4_ui_narrow.png
+  - artifacts/px4_execution/seed5_4_4_artifact_preservation_audit.json
+  - artifacts/px4_execution/seed5_4_4_secret_redaction_scan.json
+  - artifacts/px4_execution/seed5_4_4_run_context.json
+  - artifacts/px4_execution/seed5_4_4_artifact_preservation_before.json
+  - artifacts/px4_execution/seed5_4_4_ui_screenshot_qa.json
+  - artifacts/px4_execution/seed5_4_4_no_set_pose_scan.json
+  - artifacts/px4_execution/seed5_4_4_no_auto_mission_claim_scan.json
+  - artifacts/px4_execution/seed5_4_4_acceptance_qa.json
+  - artifacts/px4_execution/seed5_4_4_mavros_probe.json
+  - artifacts/px4_execution/seed5_4_4_live_bridge_probe.json
+  - artifacts/px4_execution/seed5_4_4_web_startup.json
+  - artifacts/px4_execution/seed5_4_4_seed6_gate_scan.json
+  - artifacts/px4_execution/seed5_4_4_cleanup_after.json
+  - scripts/seed5_4_4_run_all.py
+  - artifacts/px4_execution/seed5_4_4_handoff.md
+
+artifact_schema_requirements:
+  seed6_gate_fields:
+    applies_to: "all Seed 5.4.4 JSON/MD artifacts created by this seed"
+    required_values:
+      seed6_started: false
+      seed6_allowed: false
+      evaluation_started: false
+      paper_writing_started: false
+    validation_artifact: artifacts/px4_execution/seed5_4_4_seed6_gate_scan.json
+  blocked_or_repair_artifacts:
+    paths:
+      - artifacts/px4_execution/seed5_4_4_blocked_or_repair_reason.json
+      - artifacts/px4_execution/seed5_4_4_repair_required.json
+    required_when: "exit condition is repair or blocked"
+    required_fields:
+      - status
+      - blocking_component
+      - root_cause
+      - last_safe_state
+      - no_false_pass
+      - execution_side_effects
+      - seed6_started
+      - seed6_allowed
+      - required_repair_next
+
+ordered_dag:
+  - node: check_remote_project_root
+    command_intent: "SSH into AILAB-jimin-remote or AILAB-jimin and verify cwd is /home/jimin/Codex/Project-2."
+    input_artifacts: []
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_run_context.json
+    failure_transition: "blocked: wrong remote root or local Mac mutation risk."
+  - node: read_seed5_4_2_and_seed5_4_3_brownfield_artifacts
+    command_intent: "Read accepted evidence and compute preservation hashes for required prior artifacts."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_2_acceptance_qa.json
+      - artifacts/px4_execution/seed5_4_3_acceptance_qa.json
+      - artifacts/px4_execution/seed5_4_3_claim_boundary_final.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_artifact_preservation_before.json
+      - artifacts/px4_execution/seed5_4_4_artifact_preservation_audit.json
+    failure_transition: "blocked: missing accepted brownfield evidence or cleanup archive."
+  - node: repair_parser_execution_source_ui_text
+    command_intent: "Update web UI/API text so parser QA and execution evidence sources are displayed separately."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_3_parser_source_matrix.json
+      - artifacts/px4_execution/seed5_4_3_claim_boundary_final.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_parser_execution_source_ui_audit.json
+    failure_transition: "repair: UI still shows OAuth 0 / smoke 7 or implies smoke execution is OAuth-driven."
+  - node: start_px4_gazebo_disaster_world
+    command_intent: "Start PX4 SITL with Gazebo disaster world or closest compatible x500_mono_cam disaster world."
+    input_artifacts: []
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_stack_startup.json
+    failure_transition: "blocked: PX4/Gazebo cannot start safely; record component and logs."
+  - node: start_mavros2_bridge
+    command_intent: "Start MAVROS2 and confirm /mavros/state plus local position topic."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_stack_startup.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_mavros_probe.json
+    failure_transition: "blocked: MAVROS2 unavailable or disconnected."
+  - node: start_camera_and_telemetry_bridges
+    command_intent: "Start Gazebo camera live bridge and MAVROS/PX4 telemetry bridge; record pids and health."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_mavros_probe.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_bridge_probe.json
+    failure_transition: "repair: bridge starts but freshness/FPS fails; blocked if no frames or no telemetry."
+  - node: start_web_backend_and_ui
+    command_intent: "Start web backend/UI on a free port and verify health endpoints."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_bridge_probe.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_web_startup.json
+    failure_transition: "blocked: web backend unavailable."
+  - node: verify_live_freshness
+    command_intent: "Poll /api/live/status and camera stream for duration >=10s; compute freshness/FPS metrics."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_web_startup.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_freshness_qa.json
+    failure_transition: "repair: stale camera/telemetry or backend says Bridge down."
+  - node: run_representative_browser_flow
+    command_intent: "Browser automation selects bldg_school_wing, enters scan/check command, invokes OAuth parser, preview, approval, execution, and polls status."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_freshness_qa.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_representative_live_flow.json
+    failure_transition: "repair if UI/API issue; blocked if OAuth parser or safe execution unavailable."
+  - node: audit_run_id_correlation
+    command_intent: "Verify one canonical run_id links parser source, preview, approval, execution, position trace, camera evidence, and UI status."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_representative_live_flow.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_run_id_correlation_audit.json
+    failure_transition: "repair: missing correlation path."
+  - node: audit_claim_boundary
+    command_intent: "Verify Seed 5.4.3 boundaries remain true after the representative flow."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_representative_live_flow.json
+      - artifacts/px4_execution/seed5_4_3_claim_boundary_final.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_claim_boundary_audit.json
+    failure_transition: "repair: contradictory or overbroad claim surfaced."
+  - node: run_desktop_and_narrow_screenshot_qa
+    command_intent: "Capture desktop/narrow screenshots and inspect visual overlap, stale live badges, source labels, and claim text."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_claim_boundary_audit.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_ui_desktop.png
+      - artifacts/px4_execution/seed5_4_4_ui_narrow.png
+      - artifacts/px4_execution/seed5_4_4_ui_screenshot_qa.json
+    failure_transition: "repair: UI visual or text consistency issue."
+  - node: run_secret_and_set_pose_scans
+    command_intent: "Scan new artifacts/logs for secrets, set_pose fallback, AUTO.MISSION claims, and evaluation/paper artifacts."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_ui_screenshot_qa.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_secret_redaction_scan.json
+      - artifacts/px4_execution/seed5_4_4_no_set_pose_scan.json
+      - artifacts/px4_execution/seed5_4_4_no_auto_mission_claim_scan.json
+      - artifacts/px4_execution/seed5_4_4_seed6_gate_scan.json
+    failure_transition: "repair or blocked depending on leak/claim severity."
+  - node: compute_final_acceptance
+    command_intent: "Evaluate all AC gates and write final acceptance QA."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_live_stack_startup.json
+      - artifacts/px4_execution/seed5_4_4_live_freshness_qa.json
+      - artifacts/px4_execution/seed5_4_4_parser_execution_source_ui_audit.json
+      - artifacts/px4_execution/seed5_4_4_representative_live_flow.json
+      - artifacts/px4_execution/seed5_4_4_run_id_correlation_audit.json
+      - artifacts/px4_execution/seed5_4_4_claim_boundary_audit.json
+      - artifacts/px4_execution/seed5_4_4_ui_screenshot_qa.json
+      - artifacts/px4_execution/seed5_4_4_artifact_preservation_audit.json
+      - artifacts/px4_execution/seed5_4_4_seed6_gate_scan.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_acceptance_qa.json
+    failure_transition: "repair or blocked; never proceed to Seed 6."
+  - node: write_handoff_and_cleanup
+    command_intent: "Write handoff, cleanup process state, and leave seed6_started=false/seed6_allowed=false."
+    input_artifacts:
+      - artifacts/px4_execution/seed5_4_4_acceptance_qa.json
+    output_artifacts:
+      - artifacts/px4_execution/seed5_4_4_handoff.md
+      - artifacts/px4_execution/seed5_4_4_cleanup_after.json
+    failure_transition: "repair: cleanup or handoff missing."
+
+machine_gate_matrix:
+  boolean_gates:
+    - name: remote_root_is_project2
+      expected: true
+    - name: seed5_4_2_and_5_4_3_artifacts_preserved
+      expected: true
+    - name: live_stack_started_successfully_when_pass
+      expected: true
+    - name: blocked_state_routes_to_blocked_or_repair_not_pass
+      expected: true
+    - name: backend_status_not_bridge_down_when_pass
+      expected: true
+    - name: oauth_parser_used_for_representative_live_flow_when_pass
+      expected: true
+    - name: approval_before_execution
+      expected: true
+    - name: deterministic_execution_not_claimed_as_oauth
+      expected: true
+    - name: no_set_pose_fallback
+      expected: true
+    - name: no_px4_auto_mission_claim
+      expected: true
+    - name: seed6_started_false
+      expected: true
+    - name: seed6_allowed_false
+      expected: true
+  metric_gates:
+    - name: camera_fps
+      comparator: ">="
+      threshold: 15
+      units: Hz
+    - name: freshness_duration
+      comparator: ">="
+      threshold: 10
+      units: seconds
+    - name: latest_camera_age
+      comparator: "<="
+      threshold: 0.5
+      units: seconds
+    - name: latest_telemetry_age
+      comparator: "<="
+      threshold: 1.0
+      units: seconds
+    - name: visual_overflow_count
+      comparator: "=="
+      threshold: 0
+      units: elements
+    - name: representative_run_id_count
+      comparator: "=="
+      threshold: 1
+      units: run_id
+
+exit_conditions:
+  pass:
+    required: >-
+      All acceptance criteria pass. Final live demo readiness is verified, but Seed 6 remains not started and not allowed
+      until the user explicitly requests it.
+    seed6_allowed: false
+    seed6_started: false
+  repair:
+    required: >-
+      UI/evidence/source boundary is still confusing, live stack is unreliable but diagnosable, or representative flow fails
+      without unsafe state. Write repair artifact and do not proceed.
+    seed6_allowed: false
+    seed6_started: false
+  blocked:
+    required: >-
+      Live stack, OAuth parser, or safe execution cannot be verified. Write blocked artifact with blocking_component,
+      root_cause, last_safe_state, and required_repair_next. Do not false-pass.
+    seed6_allowed: false
+    seed6_started: false

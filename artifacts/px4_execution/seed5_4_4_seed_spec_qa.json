@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "artifact_schema_has_seed6_gate": true,
+    "blocked_repair_artifact_schema_present": true,
+    "forbidden_confusing_label_marked_forbidden": true,
+    "no_auto_mission_overclaim": true,
+    "no_set_pose_fallback": true,
+    "pass_not_blocked": true,
+    "remote_root_only": true,
+    "representative_oauth_flow_required": true,
+    "required_artifacts_cover_dag_outputs": true,
+    "runner_required_artifact": true,
+    "seed6_not_started_allowed": true,
+    "ui_source_label_separation": true,
+    "yaml_parses": true
+  },
+  "mcp_qa_reference": {
+    "note": "Final precision edits applied only MCP QA suggestions: AC10 JSON/MD scope, required runner artifact, explicit remote_project_root. Manual gate QA validates final file.",
+    "pre_final_precision_score": 0.92,
+    "pre_final_precision_verdict": "pass",
+    "threshold": 0.9
+  },
+  "missing_dag_outputs_from_required_artifacts": [],
+  "ooo_run_executed_during_seed_generation": false,
+  "passed": true,
+  "record_type": "seed5_4_4_seed_spec_qa",
+  "score": 0.94,
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "seed_path": "artifacts/px4_execution/seed5_4_4_final_live_demo_readiness_repair.yaml",
+  "sha256": "49b327ac96fa4dd8af5dd2fe596c39fd9781da5ed9d98bd1dd9c4be74117a284",
+  "status": "pass"
+}

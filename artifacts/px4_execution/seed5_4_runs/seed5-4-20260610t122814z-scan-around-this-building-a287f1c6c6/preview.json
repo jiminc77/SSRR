@@ -1,0 +1,424 @@
+{
+  "action_plan": {
+    "actions": [
+      {
+        "action_id": "a1",
+        "parameters": {
+          "radius_m": 18,
+          "target_building_id": "bldg_school_wing"
+        },
+        "primitive": "scan_orbit",
+        "requires_backend": true,
+        "telemetry_completion_check": "orbit_samples_collected"
+      },
+      {
+        "action_id": "a2",
+        "parameters": {
+          "duration_s": 5
+        },
+        "primitive": "hold_position",
+        "requires_backend": true,
+        "telemetry_completion_check": "hold_position_stability"
+      }
+    ],
+    "approval_required": true,
+    "backend_capability_status": "available",
+    "expert_validation": {
+      "approval_required": true,
+      "blocking_reasons": [],
+      "plan_id": "seed5_3_2_plan_scan_around_this_building",
+      "record_type": "ExpertValidationResult",
+      "safety_constraints_checked": [
+        "fixed primitive library membership",
+        "forbidden raw command fields",
+        "grounding for target-relative commands",
+        "altitude envelope",
+        "hazard/collision fixtures",
+        "approval gate requirement"
+      ],
+      "valid": true,
+      "warnings": [
+        "operator approval required before backend execution"
+      ]
+    },
+    "grounding_context": {
+      "drone_pose": {
+        "camera_mode": "simulated_rgb",
+        "gimbal_pitch_degrees": -34,
+        "heading_degrees": 72,
+        "id": "drone_alpha",
+        "x": 38,
+        "y": 38,
+        "z": 46
+      },
+      "map_frame": "local_enu_meters",
+      "selected_building_id": "bldg_school_wing",
+      "selected_roi_id": null,
+      "source_view": "map",
+      "timestamp_utc": "2026-06-10T12:28:15.320251+00:00"
+    },
+    "intent": "scan_building_orbit",
+    "plan_id": "seed5_3_2_plan_scan_around_this_building",
+    "related_command": "scan around this building",
+    "target": {
+      "building_id": "bldg_school_wing"
+    },
+    "validation_status": "valid"
+  },
+  "action_plan_valid": true,
+  "approval_gate": {
+    "can_approve": true,
+    "required": true,
+    "status": "awaiting_approval"
+  },
+  "arm_calls_before_approval": 0,
+  "command_intent": "scan_building_orbit",
+  "command_text": "scan around this building",
+  "execution_policy": {
+    "actual_px4_execution": true,
+    "camera_roi_action_only": false,
+    "claim_boundary": "MAVROS2 OFFBOARD setpoint execution for flight primitives; camera/ROI action only for zoom_roi; not PX4 AUTO.MISSION upload/start.",
+    "command_intent": "scan_building_orbit",
+    "execution_class": "mavros2_offboard_scan_segments",
+    "executor_path": "mavros2_offboard_scan_segments",
+    "gazebo_set_pose_fallback_used": false,
+    "no_px4_mission_upload_claim": true,
+    "px4_mission_start_expected": false,
+    "px4_mission_upload_expected": false
+  },
+  "execution_run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "execution_type": "mavros2_offboard_setpoint",
+  "executor_path": "mavros2_offboard_scan_segments",
+  "expert_validation": {
+    "approval_required": true,
+    "blocking_reasons": [],
+    "plan_id": "seed5_3_2_plan_scan_around_this_building",
+    "record_type": "ExpertValidationResult",
+    "safety_constraints_checked": [
+      "fixed primitive library membership",
+      "forbidden raw command fields",
+      "grounding for target-relative commands",
+      "altitude envelope",
+      "hazard/collision fixtures",
+      "approval gate requirement"
+    ],
+    "valid": true,
+    "warnings": [
+      "operator approval required before backend execution"
+    ]
+  },
+  "generated_at_utc": "2026-06-10T12:28:15.320959+00:00",
+  "llm_call_count": 0,
+  "mission_preview": {
+    "compact_execution_segments": [
+      {
+        "action": "scan_orbit_segment",
+        "look_at_target_enu": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "offset_enu_m": {
+          "x": 0.9218326490850546,
+          "y": 0.768260741598079,
+          "z": 3.0
+        },
+        "segment_id": "scan_segment_1",
+        "target_enu_m": {
+          "x": 2.9162822203257477,
+          "y": 2.7584122875622605,
+          "z": 3.0
+        }
+      },
+      {
+        "action": "scan_orbit_segment",
+        "look_at_target_enu": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "offset_enu_m": {
+          "x": 1.1842682419093047,
+          "y": 1.7029412001607818,
+          "z": 3.0
+        },
+        "segment_id": "scan_segment_2",
+        "target_enu_m": {
+          "x": 3.178717813149998,
+          "y": 3.693092746124963,
+          "z": 3.0
+        }
+      },
+      {
+        "action": "scan_orbit_segment",
+        "look_at_target_enu": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "offset_enu_m": {
+          "x": 2.5030623544309134,
+          "y": 1.3701017662315345,
+          "z": 3.0
+        },
+        "segment_id": "scan_segment_3",
+        "target_enu_m": {
+          "x": 4.497511925671606,
+          "y": 3.3602533121957157,
+          "z": 3.0
+        }
+      }
+    ],
+    "compact_execution_target": {
+      "x": 2.5030623544309134,
+      "y": 1.3701017662315345,
+      "z": 3.0
+    },
+    "preview_id": "seed5_4_preview_seed5-4-20260610t122814z-scan-around-this-building-a287f1c6c6",
+    "preview_kind": "selected_building_scan_segments",
+    "preview_waypoint_flown_by_px4": false,
+    "selected_context": {
+      "building_id": "bldg_school_wing",
+      "roi_id": null,
+      "source_view": "map"
+    },
+    "viewpoint_computation": {
+      "behind_reference": "far side of selected building along the current drone-to-building direction",
+      "building_geometry_enu": {
+        "center": {
+          "x": 74.0,
+          "y": 62.0
+        },
+        "condition": "damaged",
+        "height": 24.0,
+        "id": "bldg_school_wing",
+        "label": "School Wing",
+        "priority": "search",
+        "width": 32.0,
+        "x": 58.0,
+        "y": 50.0
+      },
+      "claim_boundary": "Seed 5.4.2 executes a compact three-segment MAVROS2 OFFBOARD scan path around the selected building; not PX4 AUTO.MISSION.",
+      "compact_execution_segments": [
+        {
+          "action": "scan_orbit_segment",
+          "look_at_target_enu": {
+            "x": 74.0,
+            "y": 62.0
+          },
+          "offset_enu_m": {
+            "x": 0.9218326490850546,
+            "y": 0.768260741598079,
+            "z": 3.0
+          },
+          "segment_id": "scan_segment_1",
+          "target_enu_m": {
+            "x": 2.9162822203257477,
+            "y": 2.7584122875622605,
+            "z": 3.0
+          }
+        },
+        {
+          "action": "scan_orbit_segment",
+          "look_at_target_enu": {
+            "x": 74.0,
+            "y": 62.0
+          },
+          "offset_enu_m": {
+            "x": 1.1842682419093047,
+            "y": 1.7029412001607818,
+            "z": 3.0
+          },
+          "segment_id": "scan_segment_2",
+          "target_enu_m": {
+            "x": 3.178717813149998,
+            "y": 3.693092746124963,
+            "z": 3.0
+          }
+        },
+        {
+          "action": "scan_orbit_segment",
+          "look_at_target_enu": {
+            "x": 74.0,
+            "y": 62.0
+          },
+          "offset_enu_m": {
+            "x": 2.5030623544309134,
+            "y": 1.3701017662315345,
+            "z": 3.0
+          },
+          "segment_id": "scan_segment_3",
+          "target_enu_m": {
+            "x": 4.497511925671606,
+            "y": 3.3602533121957157,
+            "z": 3.0
+          }
+        }
+      ],
+      "compact_mapped_local_offset_enu_m": {
+        "x": 2.4582203975601455,
+        "y": 2.048695310928211,
+        "z": 3.0
+      },
+      "compact_target_direction_dot_full_viewpoint": 1.0,
+      "compact_target_distance_threshold_m": 1.5,
+      "current_world_pose_enu": {
+        "source": "mavros2_live_bridge",
+        "x": 1.9944495712406933,
+        "y": 1.9901515459641814,
+        "z": 0.07203605771064758
+      },
+      "formula": {
+        "compact_offboard_offset": "unit_from_drone_to_building * compact_offset_m",
+        "new_full_viewpoint": "building_center + unit_from_drone_to_building * standoff_m",
+        "old_full_viewpoint": "building_center - unit_from_drone_to_building * standoff_m",
+        "unit_from_drone_to_building": "normalize(building_center - current_drone_pose_xy)"
+      },
+      "full_disaster_viewpoint_enu": {
+        "altitude_m": 8.0,
+        "x": 87.82748973627582,
+        "y": 73.52391112397119
+      },
+      "look_at_target_enu": {
+        "x": 74.0,
+        "y": 62.0
+      },
+      "old_formula_full_viewpoint_enu": {
+        "altitude_m": 8.0,
+        "x": 60.17251026372418,
+        "y": 50.47608887602881
+      },
+      "scan_segment_count": 3,
+      "selected_building_id": "bldg_school_wing",
+      "side": "orbit",
+      "standoff_m": 18.0,
+      "status": "computed",
+      "unit_from_drone_to_building": {
+        "x": 0.7681938742375455,
+        "y": 0.6402172846650659
+      }
+    },
+    "waypoints": [
+      {
+        "action": "scan_orbit_segment",
+        "altitude_m": 3.0,
+        "id": "scan_segment_1",
+        "x": 2.9162822203257477,
+        "y": 2.7584122875622605
+      },
+      {
+        "action": "scan_orbit_segment",
+        "altitude_m": 3.0,
+        "id": "scan_segment_2",
+        "x": 3.178717813149998,
+        "y": 3.693092746124963
+      },
+      {
+        "action": "scan_orbit_segment",
+        "altitude_m": 3.0,
+        "id": "scan_segment_3",
+        "x": 4.497511925671606,
+        "y": 3.3602533121957157
+      }
+    ],
+    "world_reference": {
+      "coordinate_frame": "local_enu_meters",
+      "scenario_id": "urban_collapse_v1"
+    }
+  },
+  "movement_setpoint_calls_before_approval": 0,
+  "observation_contract": {
+    "ambiguity_candidates": [
+      {
+        "candidate_id": "bldg_school_wing",
+        "candidate_type": "building",
+        "source": "simulator_world_model_camera_projection"
+      }
+    ],
+    "command_text": "scan around this building",
+    "constraints": {
+      "requires_operator_approval": true,
+      "safety_profile_id": "default-sitl"
+    },
+    "contract_id": "contract-seed5-2-scan-around-this-building",
+    "created_at": "2026-06-10T12:28:13.836746+00:00",
+    "roi": null,
+    "schema_version": "1.0.0",
+    "selected_reference_frame": "current_camera_view",
+    "side": "above",
+    "target": {
+      "entity_id": "bldg_school_wing",
+      "entity_type": "building",
+      "label": "School Wing"
+    },
+    "task_instance_id": "task-seed5-2-scan-around-this-building",
+    "task_type": "show_surroundings",
+    "viewpoint_policy": {
+      "altitude_m": 50,
+      "mode": "orbit",
+      "standoff_m": 25
+    }
+  },
+  "offboard_calls_before_approval": 0,
+  "ok": true,
+  "parser_cache_hit": true,
+  "parser_source": "seed5_4_cached_parse",
+  "parser_status": "parsed",
+  "parser_valid": true,
+  "preapproval_side_effects_observed": false,
+  "preview_present": true,
+  "record_type": "seed5_4_preview_payload",
+  "run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "safety_report": {
+    "blocking_reasons": [],
+    "passed": true,
+    "safety_constraints_checked": [
+      "command-specific dispatcher mapping",
+      "ActionPlan primitive allowlist",
+      "forbidden raw command fields",
+      "MAVROS2 stable backend gate",
+      "approval before execution",
+      "grounding required only for command-specific references"
+    ],
+    "safety_status": "safe_for_approval",
+    "validation_status": "passed"
+  },
+  "schema_version": "seed5_4_2/v1",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "selected_building_geometry_enu": {
+    "center": {
+      "x": 74.0,
+      "y": 62.0
+    },
+    "condition": "damaged",
+    "height": 24.0,
+    "id": "bldg_school_wing",
+    "label": "School Wing",
+    "priority": "search",
+    "width": 32.0,
+    "x": 58.0,
+    "y": 50.0
+  },
+  "selected_building_id": "bldg_school_wing",
+  "selected_context": {
+    "building_id": "bldg_school_wing",
+    "roi_id": null,
+    "source_view": "map"
+  },
+  "selected_roi_id": null,
+  "structured_command": {
+    "clarification_reason": null,
+    "command_text": "scan around this building",
+    "confidence": 0.98,
+    "forbidden_fields_absent": true,
+    "normalized_intent": "scan_around",
+    "parser_mode": "codex_oauth_cli_v1",
+    "schema_version": "1.0.0",
+    "selected_context": {
+      "building_id": "bldg_school_wing",
+      "roi_id": null,
+      "source_view": "map"
+    },
+    "status": "parsed",
+    "target_reference_type": "selected_building"
+  },
+  "vehicle_command_emitted_before_approval": false
+}

@@ -1,0 +1,39 @@
+{
+  "approval_status": "approved_for_mavros2_offboard_execution",
+  "approved": true,
+  "approved_at": "2026-06-10T12:28:15.322758+00:00",
+  "approved_at_utc": "2026-06-10T12:28:15.322765+00:00",
+  "arm_calls_before_approval": 0,
+  "command_intent": "scan_building_orbit",
+  "command_text": "scan around this building",
+  "execution_policy": {
+    "actual_px4_execution": true,
+    "camera_roi_action_only": false,
+    "claim_boundary": "MAVROS2 OFFBOARD setpoint execution for flight primitives; camera/ROI action only for zoom_roi; not PX4 AUTO.MISSION upload/start.",
+    "command_intent": "scan_building_orbit",
+    "execution_class": "mavros2_offboard_scan_segments",
+    "executor_path": "mavros2_offboard_scan_segments",
+    "gazebo_set_pose_fallback_used": false,
+    "no_px4_mission_upload_claim": true,
+    "px4_mission_start_expected": false,
+    "px4_mission_upload_expected": false
+  },
+  "execution_run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "execution_type": "mavros2_offboard_setpoint",
+  "executor_path": "mavros2_offboard_scan_segments",
+  "movement_setpoint_calls_before_approval": 0,
+  "offboard_calls_before_approval": 0,
+  "operator_id": "operator_seed5_4_ui",
+  "preapproval_side_effects_observed": false,
+  "px4_mission_start_calls_before_approval": 0,
+  "px4_mission_upload_calls_before_approval": 0,
+  "record_type": "seed5_4_approval_record",
+  "run_id": "seed5_4_20260610T122814Z_scan-around-this-building_a287f1c6c6",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "selected_context": {
+    "building_id": "bldg_school_wing",
+    "roi_id": null,
+    "source_view": "map"
+  }
+}

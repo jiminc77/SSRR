@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAR Drone Copilot Live Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="console-shell" data-console="seed5-1-live-demo seed5-4-mavros2-offboard-demo" aria-labelledby="console-title">
+      <header class="topbar">
+        <div class="title-block">
+          <p class="eyebrow">Seed 5.4 MAVROS2 OFFBOARD demo</p>
+          <h1 id="console-title">SAR Drone Copilot Operator Console</h1>
+        </div>
+        <section class="status-strip" aria-label="Live system status">
+          <span id="backend-dot" class="status-dot" aria-hidden="true"></span>
+          <div class="status-copy">
+            <p class="status-label">System</p>
+            <p id="backend-status" class="status-value">Connecting</p>
+          </div>
+        </section>
+      </header>
+
+      <section class="console-grid" aria-label="Live disaster drone controls">
+        <section class="panel camera-panel" aria-labelledby="camera-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Gazebo camera</p>
+              <h2 id="camera-title">Live drone camera</h2>
+            </div>
+            <span id="camera-status" class="badge disabled">Unavailable</span>
+          </div>
+          <div class="camera-frame" id="camera-frame">
+            <img id="live-camera-image" alt="Live Gazebo drone camera frame">
+            <div class="camera-empty" id="camera-empty">No live Gazebo camera frame</div>
+            <div class="camera-hud" aria-label="Camera stream summary">
+              <span id="camera-topic">Gazebo camera</span>
+              <span id="camera-age">age n/a</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel map-panel" aria-labelledby="map-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Incident map</p>
+              <h2 id="map-title">2D map with live vehicle</h2>
+            </div>
+            <span id="telemetry-status" class="badge disabled">Unavailable</span>
+          </div>
+          <div id="incident-map" class="map-frame" role="img" aria-label="North-up ENU 2D incident map with live drone marker, heading, and camera frustum">
+            <div class="map-layer roads" data-layer="roads"></div>
+            <div class="map-layer buildings" data-layer="buildings"></div>
+            <div class="map-layer hazards" data-layer="hazards"></div>
+            <div class="map-layer targets" data-layer="targets"></div>
+            <div class="map-layer waypoint" data-layer="waypoint"></div>
+            <div class="map-layer drone" data-layer="drone"></div>
+          </div>
+          <div class="map-legend" aria-label="Map coordinate legend">
+            <span class="map-compass" aria-hidden="true"><b>N</b><i></i><em>E</em></span>
+            <span>local ENU</span>
+            <span>E right / N up</span>
+            <span id="heading-source-summary">Heading source pending</span>
+          </div>
+          <details class="map-overlay-details">
+            <summary>Map overlays</summary>
+            <label class="overlay-toggle"><input id="toggle-risk-overlays" type="checkbox"> Show hazards / targets</label>
+          </details>
+          <dl class="compact-stats">
+            <div><dt>Source</dt><dd id="telemetry-source" title="LOCAL_POSITION_NED">LOCAL_POS_NED</dd></div>
+            <div><dt>Map position</dt><dd id="telemetry-position">waiting</dd></div>
+            <div><dt>Age</dt><dd id="telemetry-age">n/a</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel status-panel" aria-labelledby="status-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Readiness</p>
+              <h2 id="status-title">Live bridge status</h2>
+            </div>
+            <span id="bridge-status" class="badge disabled">Checking</span>
+          </div>
+          <dl class="status-list">
+            <div><dt>Camera stream</dt><dd id="camera-summary">waiting</dd></div>
+            <div><dt>Telemetry stream</dt><dd id="telemetry-summary">waiting</dd></div>
+            <div><dt>Execution policy</dt><dd id="execution-summary">Preview gated; approval required</dd></div>
+          </dl>
+          <details class="debug-details status-debug-details">
+            <summary>System debug</summary>
+            <dl class="status-list debug-list">
+              <div><dt>Remote root</dt><dd id="remote-root">/home/jimin/Codex/Project-2</dd></div>
+              <div><dt>Bridge process</dt><dd id="bridge-process-summary">checking</dd></div>
+            </dl>
+          </details>
+        </section>
+
+        <section class="panel context-panel" aria-labelledby="context-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Grounding</p>
+              <h2 id="context-title">Selected building / ROI</h2>
+            </div>
+            <span id="context-status" class="badge disabled">No selection</span>
+          </div>
+          <dl class="status-list">
+            <div><dt>Building</dt><dd id="selected-building">No building selected</dd></div>
+            <div><dt>ROI</dt><dd id="selected-roi">No ROI selected</dd></div>
+            <div><dt>World</dt><dd id="scenario-id">urban_collapse_v1</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel command-panel" aria-labelledby="command-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Command</p>
+              <h2 id="command-title">Natural-language command</h2>
+            </div>
+            <span id="parser-status" class="badge disabled">Parser ready</span>
+          </div>
+          <textarea id="command-input" rows="3" placeholder="check behind that building" aria-describedby="supported-commands"></textarea>
+          <p id="supported-commands" class="command-hint">Supported commands: check behind that building | zoom in on that area | scan around this building | return home | hover here | hold position | stop and hover.</p>
+          <div class="button-row">
+            <button id="parse-command" class="parse-button" type="button">Parse</button>
+            <button id="preview-command" type="button" disabled>Preview</button>
+            <button id="approve-execute" type="button" disabled>Approve / Execute</button>
+          </div>
+        </section>
+
+        <section class="panel log-panel" aria-labelledby="log-title">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Evidence</p>
+              <h2 id="log-title">Run summary</h2>
+            </div>
+            <span id="execution-status-badge" class="badge disabled">No active run</span>
+          </div>
+
+          <section class="flow-section claim-boundary-section" aria-label="Seed 5.4.3 final claim boundary">
+            <div class="section-label">Final claim boundary</div>
+            <div class="summary-grid claim-boundary-grid">
+              <div><dt>Execution</dt><dd id="claim-execution-boundary">Waiting</dd></div>
+              <div><dt>Return home</dt><dd id="claim-return-home">Waiting</dd></div>
+              <div><dt>Stop / hover</dt><dd id="claim-stop-hover">Waiting</dd></div>
+              <div><dt>Parser QA</dt><dd id="claim-parser-source">Waiting</dd></div>
+              <div><dt>Execution evidence</dt><dd id="claim-execution-source">Waiting</dd></div>
+              <div><dt>Scan</dt><dd id="claim-scan-boundary">Waiting</dd></div>
+              <div><dt>Seed 6</dt><dd id="claim-seed6-gate">Not started</dd></div>
+            </div>
+          </section>
+
+          <section class="flow-section current-preview-section" aria-label="Current preview summary">
+            <div class="section-label">Current preview</div>
+            <div class="summary-grid flow-summary">
+              <div><dt title="Parsed command">Intent</dt><dd id="parsed-command-summary">Waiting</dd></div>
+              <div><dt title="Observation Contract">Contract</dt><dd id="contract-summary">Waiting</dd></div>
+              <div><dt title="Preview waypoint">Preview WP</dt><dd id="preview-summary">Waiting</dd></div>
+              <div><dt>Safety</dt><dd id="safety-summary">Waiting</dd></div>
+            </div>
+          </section>
+
+          <section class="flow-section current-execution-section" aria-label="Current MAVROS2 OFFBOARD execution summary">
+            <div class="section-label">Current execution</div>
+            <div class="summary-grid execution-summary-grid">
+              <div><dt>Run ID</dt><dd id="run-id-summary">No active run</dd></div>
+              <div><dt>Mode</dt><dd id="execution-mode-summary">No active run</dd></div>
+              <div><dt>Arm</dt><dd id="upload-ack-summary">Waiting</dd></div>
+              <div><dt>OFFBOARD</dt><dd id="start-ack-summary">Waiting</dd></div>
+              <div><dt title="Progress evidence">Progress</dt><dd id="mission-progress-summary">Waiting</dd></div>
+              <div><dt title="Target distance">Target dist.</dt><dd id="target-distance-summary">Waiting</dd></div>
+              <div><dt>Land</dt><dd id="rtl-summary">Waiting</dd></div>
+              <div><dt>Status</dt><dd id="job-state-summary">Waiting</dd></div>
+            </div>
+          </section>
+
+          <details class="debug-details seed532-debug-details">
+            <summary>Previous Seed 5.3.2 ActionPlan gate</summary>
+            <section class="flow-section action-plan-section" aria-label="Previous Seed 5.3.2 action primitive middleware">
+              <div class="section-label">Historical middleware gate</div>
+              <div class="summary-grid action-plan-summary-grid">
+                <div><dt>Context</dt><dd id="seed532-context-summary">Waiting</dd></div>
+                <div><dt>Plan</dt><dd id="seed532-plan-summary">Waiting</dd></div>
+                <div><dt>Validation</dt><dd id="seed532-validation-summary">Waiting</dd></div>
+                <div><dt>Approval</dt><dd id="seed532-approval-summary">Waiting</dd></div>
+                <div><dt>Backend</dt><dd id="seed532-backend-summary">Waiting</dd></div>
+                <div><dt>Seed 5.4</dt><dd id="seed532-gate-summary">Waiting</dd></div>
+                <div><dt>FSM</dt><dd id="seed532-fsm-summary">Waiting</dd></div>
+                <div><dt>Claim</dt><dd id="seed532-claim-summary">Waiting</dd></div>
+              </div>
+            </section>
+          </details>
+
+          <details class="debug-details mission-debug-details">
+            <summary>OFFBOARD details / debug</summary>
+            <section class="flow-section mission-relation-section" aria-label="Preview waypoint versus OFFBOARD execution">
+              <div class="section-label">Preview vs OFFBOARD execution</div>
+              <div class="summary-grid relation-summary-grid">
+                <div><dt>Preview target</dt><dd id="preview-waypoint-summary">Waiting</dd></div>
+                <div><dt>OFFBOARD target</dt><dd id="uploaded-mission-summary">Waiting</dd></div>
+                <div><dt>Execution semantics</dt><dd id="execution-semantics-summary">Approval runs MAVROS2 OFFBOARD compact move; preview target remains the intent reference.</dd></div>
+              </div>
+            </section>
+
+            <div class="waypoint-table-wrap" aria-label="ActionPlan preview waypoints">
+              <table class="waypoint-table">
+                <thead><tr><th>WP</th><th>Action</th><th>E x</th><th>N y</th><th>Alt</th></tr></thead>
+                <tbody id="preview-waypoints-body"><tr><td colspan="5">Waiting for ActionPlan preview.</td></tr></tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="previous-run-details">
+            <summary>Previous run / debug</summary>
+            <p id="previous-run-summary" class="previous-run-summary">No previous actual run loaded</p>
+          </details>
+
+          <details class="debug-details">
+            <summary>Raw JSON debug</summary>
+            <pre id="parser-output" class="contract-output">Waiting for parser input.</pre>
+            <pre id="preview-output" class="contract-output compact-output">Waiting for ActionPlan preview.</pre>
+            <pre id="execution-output" class="contract-output compact-output">Waiting for run_id execution evidence.</pre>
+            <pre id="live-output" class="contract-output compact-output">Waiting for live status.</pre>
+          </details>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

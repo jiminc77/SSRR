@@ -1,0 +1,158 @@
+{
+  "goal": "Implement Seed 5.3.2, a literature-inspired drone action primitive architecture repair for the SSRR disaster drone demo. The implementation must prevent the LLM from emitting raw MAVLink, Gazebo, or PX4 commands. Natural language commands must produce only validated ActionPlan objects composed from a fixed primitive library, then pass through expert rules, approval gates, FSM execution state, backend capability probing, and telemetry-completion interfaces. This seed must not solve low-level flight control; it must make that limitation explicit, block execution when the backend is unavailable or unstable, and set seed5_4_allowed=false when no stable backend exists for required flight primitives.",
+  "task_type": "code",
+  "brownfield_context": {
+    "project_type": "brownfield",
+    "context_references": [
+      {
+        "path": "/home/jimin/Codex/Project-2",
+        "role": "primary",
+        "summary": "Existing SSRR disaster drone demo project with web UI, parser, preview/approval artifacts, PX4/Gazebo experiments, and Seed 5.3.1 blocked flight-control artifacts under artifacts/px4_execution."
+      }
+    ],
+    "existing_patterns": [
+      "Existing artifacts are written under artifacts/px4_execution.",
+      "Seed 5.3.1 found MAVSDK/MAVLink flight control unstable and set_pose fallback non-claimable.",
+      "Web UI already has selected building/ROI context, camera/map panels, parser/preview/approval concepts."
+    ],
+    "existing_dependencies": [
+      "Python backend/scripts in /home/jimin/Codex/Project-2.",
+      "Existing web UI assets and API endpoints in the repo.",
+      "PX4/Gazebo artifacts and MAVSDK probe artifacts from Seed 5.3.1."
+    ]
+  },
+  "constraints": [
+    "All implementation, testing, and execution must occur only on SSH host AILAB-jimin-remote or AILAB-jimin under /home/jimin/Codex/Project-2.",
+    "Do not modify local Mac files.",
+    "Do not start Seed 5.4 or Seed 6.",
+    "Do not write or log tokens/secrets from ~/.codex/auth.json or any auth file.",
+    "Natural-language output schema must be ActionPlan only; raw MAVLink messages, Gazebo services, PX4 shell commands, setpoints, thrust values, or set_pose commands are forbidden in LLM output.",
+    "Gazebo set_pose fallback must be unavailable in the default execution path; any debug mode must require an explicit debug flag and be labeled non-claimable.",
+    "If FlightBackend capability is unavailable or unstable, the executor must enter terminal state capability_unavailable with execution_side_effects=false and must not silently run deterministic fallback or set_pose.",
+    "If no stable backend exists for required flight primitives, backend_capability_probe.json and executor_fsm_qa.json must include seed5_4_allowed=false.",
+    "Unstable or unavailable flight backends must not produce selected-building flight evidence packaging.",
+    "Seed 5.3.2 must not attempt new low-level controller tuning as an acceptance requirement.",
+    "The generated seed was QA-passed before this user-authorized run; seed_generation_ooo_run_executed=false must be recorded for the seed-generation phase, and this execution must not start Seed 5.4 or Seed 6.",
+    "Apply literature-inspired architecture patterns: SayCan-style affordance/capability scoring, Code-as-Policies/ProgPrompt restricted API composition, RobotMCP restricted tool surface, UAV LLM action graph plus expert validation plus FSM plus telemetry completion checks."
+  ],
+  "acceptance_criteria": [
+    "AC1: artifacts/px4_execution/action_primitive_library.json exists and defines the 12 required primitives takeoff, hover, hold_position, goto_local, goto_viewpoint, look_at, scan_orbit, zoom_roi, return_home, land, abort_to_hover, abort_to_rtl; each primitive includes name, parameters, preconditions, safety_constraints, expected_effects, completion_checks, timeout_s, failure_handling, telemetry_evidence_required, backend_requirements, affordance_status, capability_status, and feasibility_score.",
+    "AC2: artifacts/px4_execution/action_plan_schema.json exists and defines an ActionPlan schema that allows only fixed action primitive names and rejects raw MAVLink, Gazebo, PX4 shell, thrust, setpoint, and set_pose fields.",
+    "AC3: artifacts/px4_execution/nl_to_action_plan_qa.json shows all 7 commands convert to ActionPlan or clarification_required: check behind that building, scan around this building, zoom in on that area, return home, hover here, hold position, stop and hover; selected building/ROI grounding appears in relevant plans and missing grounding returns clarification_required.",
+    "AC4: artifacts/px4_execution/expert_rule_validation_qa.json shows the expert validator accepts valid safe plans and rejects unknown primitive, missing grounding, unsafe altitude, and hazard/collision fixture cases.",
+    "AC5: artifacts/px4_execution/nl_to_action_plan_qa.json shows hover here, hold position, and stop and hover map only to hover, hold_position, or abort_to_hover primitives.",
+    "AC6: artifacts/px4_execution/executor_fsm_qa.json shows ExecutorFSM states pending, validating, awaiting_approval, executing, capability_unavailable, succeeded, failed, aborted; when backend capability is unavailable, it emits terminal state capability_unavailable with execution_side_effects=false, no MAVLink upload/start, no Gazebo set_pose call, and run_id correlation.",
+    "AC7: artifacts/px4_execution/backend_capability_probe.json lists MAVSDK, MAVROS, PX4Mission, and SimDebug, reads Seed 5.3.1 artifacts, and marks unstable/unavailable primitives without claiming successful selected-building flight.",
+    "AC8: artifacts/px4_execution/no_raw_mavlink_llm_output_scan.json proves LLM parser output and parser artifacts contain no raw MAVLink, Gazebo, or PX4 command fields.",
+    "AC9: artifacts/px4_execution/no_set_pose_fallback_default_path_scan.json proves the default execution path contains no active Gazebo set_pose fallback; any debug-only reference is explicitly gated and non-claimable.",
+    "AC10: artifacts/px4_execution/seed5_3_2_ui_action_plan_desktop.png exists and shows selected context, ActionPlan preview, validation result, approval gate, backend capability status, seed5_4_allowed gate, and FSM status without visual overlap.",
+    "AC11: artifacts/px4_execution/seed5_3_2_handoff.md explains the claim boundary: Seed 5.3.2 validates semantic action middleware, not stable PX4 selected-building flight.",
+    "AC12: artifacts/px4_execution/backend_capability_probe.json and artifacts/px4_execution/executor_fsm_qa.json include seed5_4_allowed=false when no stable backend exists for required flight primitives.",
+    "AC13: artifacts/px4_execution/executor_fsm_qa.json proves unstable or unavailable flight backends produce capability_unavailable, execution_side_effects=false, and no selected-building flight evidence packaging.",
+    "AC14: artifacts/px4_execution/seed5_3_2_handoff.md records seed_generation_qa_passed=true, seed_generation_ooo_run_executed=false, current_run_authorized_by_user=true, and confirms this execution did not start Seed 5.4 or Seed 6."
+  ],
+  "ontology_schema": {
+    "name": "Seed532ActionPrimitiveArchitecture",
+    "description": "Ontology for a constrained UAV natural-language action middleware: LLM output is ActionPlan only, expert rules validate plans, an approval gate controls flight actions, an FSM executor records capability_unavailable without side effects when backends are unstable, and backend capability artifacts define the claim boundary and Seed 5.4 gate.",
+    "fields": [
+      {
+        "name": "ActionPrimitive",
+        "type": "object",
+        "description": "Primitive API schema with parameters, safety constraints, completion checks, backend requirements, affordance_status, capability_status, and feasibility_score.",
+        "required": true
+      },
+      {
+        "name": "ActionPlan",
+        "type": "object",
+        "description": "Structured LLM output containing plan_id, intent, target, grounding_context, actions, approval_required, validation_status, and backend_capability_status; validation_status values include valid, invalid, clarification_required, and blocked.",
+        "required": true
+      },
+      {
+        "name": "ClarificationResult",
+        "type": "object",
+        "description": "Result returned when selected building or ROI grounding is missing, with required, missing_context, user_prompt, related_command, and plan_id.",
+        "required": true
+      },
+      {
+        "name": "GroundingContext",
+        "type": "object",
+        "description": "Selected building, selected ROI, drone pose, map frame, and timestamp used to resolve that building and that area.",
+        "required": true
+      },
+      {
+        "name": "ExpertValidationResult",
+        "type": "object",
+        "description": "Validator output with valid, blocking_reasons, warnings, safety_constraints_checked, and approval_required.",
+        "required": true
+      },
+      {
+        "name": "ApprovalGate",
+        "type": "object",
+        "description": "Approval state with required, status, approver, approved_at, and blocking_reason; statuses include not_required, awaiting_approval, approved, rejected, and blocked.",
+        "required": true
+      },
+      {
+        "name": "TelemetryCompletionCheck",
+        "type": "object",
+        "description": "Completion check with check_id, primitive_name, required_signals, observed_values, passed, timeout_s, and evidence_artifacts.",
+        "required": true
+      },
+      {
+        "name": "ExecutorFSM",
+        "type": "object",
+        "description": "FSM with states pending, validating, awaiting_approval, executing, capability_unavailable, succeeded, failed, aborted; includes run_id, plan_id, current_action_index, transitions, completion_evidence, failure_reason, execution_side_effects, and seed5_4_allowed.",
+        "required": true
+      },
+      {
+        "name": "FlightBackend",
+        "type": "object",
+        "description": "Backend capability record for MAVSDK, MAVROS, PX4Mission, and SimDebug with availability, stability, supported/unsupported primitives, evidence artifacts, claim_boundary, and seed5_4_allowed.",
+        "required": true
+      }
+    ]
+  },
+  "evaluation_principles": [
+    {
+      "name": "safety_boundary",
+      "description": "The implementation must never overclaim unstable flight execution or silently use set_pose fallback.",
+      "weight": 1.0
+    },
+    {
+      "name": "schema_enforcement",
+      "description": "Natural-language command outputs must be validated ActionPlan objects using only the primitive library.",
+      "weight": 1.0
+    },
+    {
+      "name": "evidence_quality",
+      "description": "Every acceptance criterion must be backed by explicit JSON, Markdown, or screenshot artifacts.",
+      "weight": 0.9
+    },
+    {
+      "name": "ui_clarity",
+      "description": "The UI must clearly show plan, validation, approval, backend capability, FSM status, and seed5_4_allowed gate.",
+      "weight": 0.7
+    }
+  ],
+  "exit_conditions": [
+    {
+      "name": "pass",
+      "description": "Seed 5.3.2 is complete.",
+      "criteria": "All AC1-AC14 pass and required artifacts exist."
+    },
+    {
+      "name": "repair",
+      "description": "Seed 5.3.2 needs repair.",
+      "criteria": "Any AC fails; do not proceed to Seed 5.4."
+    },
+    {
+      "name": "blocked",
+      "description": "Seed 5.3.2 cannot proceed without external change.",
+      "criteria": "Required remote host/project root unavailable, or auth/LLM parser unavailable in a way that prevents ActionPlan QA."
+    }
+  ],
+  "metadata": {
+    "seed_id": "seed5_3_2_action_primitive_architecture_repair",
+    "version": "1.0.0",
+    "ambiguity_score": 0.04
+  }
+}

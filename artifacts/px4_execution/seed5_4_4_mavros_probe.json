@@ -1,0 +1,72 @@
+{
+  "created_at_utc": "2026-06-10T12:27:30.963488+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "mavros_process": {
+    "pattern": "[p]ython3 scripts/seed5_4_mavros_pose_live_bridge.py",
+    "pid_count": 2,
+    "pids": [
+      4039359,
+      4039360
+    ],
+    "running": true
+  },
+  "paper_writing_started": false,
+  "passed": true,
+  "record_type": "seed5_4_4_mavros_probe",
+  "seed6_allowed": false,
+  "seed6_started": false,
+  "state_source": "/api/live/status",
+  "telemetry_status": {
+    "attitude_update_age_seconds": 0.0,
+    "fake_data_used": false,
+    "freshness": {
+      "age_seconds": 0.01,
+      "bridge_process_running": true,
+      "fresh": true,
+      "max_age_seconds": 1.0,
+      "reason": null
+    },
+    "heading_age_seconds": 0.0,
+    "heading_source": "PX4 ATTITUDE.yaw",
+    "heading_source_message_type": "MAVROS_IMU",
+    "heading_yaw_deg": 354.07553617608903,
+    "incident_origin_enu_m": {
+      "x": 2.0,
+      "y": 2.0,
+      "z": 0.0
+    },
+    "last_update_age_seconds": 0.01,
+    "live": true,
+    "local_position_enu": {
+      "x": 0.004739752504974604,
+      "y": -0.013598084449768066,
+      "z": 0.06507472693920135
+    },
+    "local_position_ned": {
+      "x": -0.013598084449768066,
+      "y": 0.004739752504974604,
+      "z": -0.06507472693920135
+    },
+    "source_message_type": "MAVROS_LOCAL_POSITION_POSE",
+    "source_message_types": [
+      "MAVROS_LOCAL_POSITION_POSE",
+      "MAVROS_IMU"
+    ],
+    "status": "live",
+    "stream_kind": "mavlink_local_position_ned",
+    "telemetry_bridge": "seed5_4_mavros_pose_live_bridge",
+    "timestamp_utc": "2026-06-10T12:27:30.952796+00:00",
+    "velocity_enu": {
+      "vx": -0.00902164913713932,
+      "vy": 0.009594135917723179,
+      "vz": 0.0024218743201345205
+    },
+    "velocity_not_used_for_heading": true,
+    "world_position_enu_m": {
+      "x": 2.0047397525049746,
+      "y": 1.986401915550232,
+      "z": 0.06507472693920135
+    }
+  }
+}

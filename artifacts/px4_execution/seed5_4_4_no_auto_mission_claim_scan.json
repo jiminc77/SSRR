@@ -1,0 +1,73 @@
+{
+  "auto_mission_hits": [
+    {
+      "file": "sar_copilot/seed5_4_flow.py",
+      "line": 308,
+      "text": "\"claim_boundary\": \"MAVROS2 OFFBOARD setpoint execution for flight primitives; camera/ROI action only for zoom_roi; not PX4 AUTO.MISSION upload/start.\","
+    },
+    {
+      "file": "sar_copilot/web_backend.py",
+      "line": 1003,
+      "text": "\"execution\": \"MAVROS2 OFFBOARD setpoint execution and camera/ROI action only; no PX4 AUTO.MISSION upload/start claim.\","
+    },
+    {
+      "file": "web/app.js",
+      "line": 892,
+      "text": "setTextWithTitle(\"claim-execution-boundary\", \"MAVROS2 OFFBOARD\", summary.execution || claim.primary_claim_boundary || \"No PX4 AUTO.MISSION upload/start claim\");"
+    },
+    {
+      "file": "scripts/seed5_4_execute_offboard.py",
+      "line": 4,
+      "text": "This script intentionally does not use PX4 AUTO.MISSION upload/start and does not"
+    },
+    {
+      "file": "scripts/seed5_4_execute_offboard.py",
+      "line": 403,
+      "text": "\"claim_boundary\": \"MAVROS2 OFFBOARD local position setpoint execution for flight primitives; return-home may use MAVROS2 RTL/LAND mode fallback; not PX4 AUTO.MISSION upload/start.\","
+    },
+    {
+      "file": "scripts/seed5_4_4_ui_flow_qa.js",
+      "line": 78,
+      "text": "const forbidden=[/mission upload ACK/i,/mission start ACK/i,/OAuth 0 \\/ smoke 7/i,/RTL complete/i,/active[- ]job abort verified/i,/full orbit/i,/full search coverage/i,/autonomous victim detection/i].filter(re=>re.test(body)).map(re=>String(re));"
+    },
+    {
+      "file": "scripts/seed5_4_4_run_all.py",
+      "line": 305,
+      "text": "payload = {'record_type': 'seed5_4_4_claim_boundary_audit', 'source_seed5_4_3_claim_boundary': 'artifacts/px4_execution/seed5_4_3_claim_boundary_final.json', 'seed5_4_3_supported_claims': claim543.get('supported_claims'), 'representative_command': flow.get('command'), 'execution_summary': execution, 'claim_boundary': 'MAVROS2 OFFBOARD setpoint execution; no PX4 AUTO.MISSION upload/start; scan remains compact 3-segment reconnaissance.', 'checks': checks, 'passed': all(checks.values())}"
+    },
+    {
+      "file": "scripts/seed5_4_4_run_all.py",
+      "line": 317,
+      "text": "'auto_mission': r'PX4 AUTO\\.MISSION upload/start|mission upload ACK|mission start ACK',"
+    },
+    {
+      "file": "scripts/seed5_4_4_run_all.py",
+      "line": 350,
+      "text": "if re.search(r'px4 auto\\.mission upload/start|mission upload ack|mission start ack', line, re.I):"
+    },
+    {
+      "file": "scripts/seed5_4_4_run_all.py",
+      "line": 415,
+      "text": "'- PX4 AUTO.MISSION upload/start claim: false', '- Gazebo set_pose fallback used: false',"
+    }
+  ],
+  "created_at_utc": "2026-06-10T12:30:53.274043+00:00",
+  "driver_run_id": "seed5_4_4_driver_20260610T122629Z",
+  "evaluation_started": false,
+  "forbidden_claim_hits": [],
+  "paper_writing_started": false,
+  "passed": true,
+  "px4_auto_mission_upload_start_claimed": false,
+  "record_type": "seed5_4_4_no_auto_mission_claim_scan",
+  "scanned_files": [
+    "sar_copilot/seed5_4_flow.py",
+    "sar_copilot/web_backend.py",
+    "web/app.js",
+    "web/index.html",
+    "scripts/seed5_4_execute_offboard.py",
+    "scripts/seed5_4_4_ui_flow_qa.js",
+    "scripts/seed5_4_4_run_all.py"
+  ],
+  "seed6_allowed": false,
+  "seed6_started": false
+}

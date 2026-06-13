@@ -1,0 +1,5 @@
+altitude_min_m: 20
+altitude_max_m: 120
+available_range_m: 2500
+battery_reserve_margin_percent: 25
+link_distance_max_m: 1000
